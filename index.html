@@ -261,8 +261,145 @@ footer {
 }
 .contact-inline a:hover { border-color:var(--accent2); }
 
+/* ===== STUDY NOTES (main list) ===== */
+#notes-list { padding:5rem 0 5rem; border-top:1px solid var(--border); }
+.notes-intro { font-size:0.95rem; color:var(--text2); max-width:640px; margin:1rem 0 2.5rem; }
+.note-series {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:8px; padding:1.8rem 2.2rem 1.2rem; margin-bottom:1.2rem;
+}
+.note-series-head { display:flex; align-items:baseline; gap:0.9rem; flex-wrap:wrap; }
+.note-series-tag {
+  font-family:var(--mono); font-size:10px; letter-spacing:0.12em; color:var(--accent2);
+  background:var(--accent-light); border:1px solid rgba(58,58,140,0.18);
+  padding:2px 9px; border-radius:20px;
+}
+.note-series-title { font-family:var(--serif); font-size:1.35rem; font-weight:400; color:var(--text); }
+.note-series-count { font-family:var(--mono); font-size:11px; color:var(--text3); margin-left:auto; }
+.note-series-desc { font-size:13px; color:var(--text2); margin:0.6rem 0 1rem; line-height:1.7; }
+.note-row {
+  display:flex; align-items:center; gap:1.2rem;
+  padding:1rem 0.4rem; border-top:1px solid var(--border);
+  cursor:pointer; transition:background 0.2s;
+}
+.note-row:hover { background:var(--surface2); }
+.note-row:hover .paper-card-arrow { transform:translateX(4px); color:var(--accent2); }
+.note-num { font-family:var(--mono); font-size:13px; color:var(--accent2); width:1.8rem; flex-shrink:0; }
+.note-row-body { flex:1; min-width:0; }
+.note-row-title { font-size:0.98rem; font-weight:500; color:var(--text); }
+.note-row-sub { font-family:var(--mono); font-size:11px; color:var(--text3); margin-top:2px; }
+.note-date { font-family:var(--mono); font-size:11px; color:var(--text3); flex-shrink:0; }
+.note-row.is-upcoming { cursor:default; opacity:0.55; }
+.note-row.is-upcoming:hover { background:transparent; }
+.note-soon {
+  font-family:var(--mono); font-size:10px; color:var(--amber);
+  background:var(--amber-bg); border:1px solid rgba(138,90,0,0.2);
+  padding:2px 9px; border-radius:20px; flex-shrink:0;
+}
+
+/* ===== STUDY NOTES (detail page) ===== */
+.note-toc {
+  background:var(--surface); border:1px solid var(--border); border-radius:8px;
+  padding:1.2rem 1.5rem; margin:0 0 1rem;
+}
+.note-toc-label { font-family:var(--mono); font-size:10px; color:var(--text3); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:0.6rem; }
+.note-toc ol { list-style:none; display:flex; flex-direction:column; gap:0.35rem; }
+.note-toc li a {
+  font-size:13.5px; color:var(--text2); text-decoration:none; cursor:pointer;
+  display:flex; gap:0.7rem; transition:color 0.2s;
+}
+.note-toc li a:hover { color:var(--accent2); }
+.note-toc li a span { font-family:var(--mono); font-size:11px; color:var(--accent2); padding-top:2px; }
+
+.note-body { font-size:0.95rem; color:var(--text2); line-height:1.9; }
+.note-body p { margin-bottom:1rem; }
+.note-body strong { color:var(--text); font-weight:500; }
+.note-body .en { font-family:var(--mono); font-size:0.85em; color:var(--accent); }
+.note-section { scroll-margin-top:90px; }
+.note-h2 {
+  font-family:var(--serif); font-size:1.5rem; font-weight:400; color:var(--text);
+  margin:0 0 1.2rem; display:flex; align-items:baseline; gap:0.8rem; line-height:1.35;
+}
+.note-h2 .num { font-family:var(--mono); font-size:0.85rem; color:var(--accent2); }
+.note-h4 {
+  font-size:1rem; font-weight:500; color:var(--text);
+  margin:2rem 0 0.7rem; padding-left:0.75rem; border-left:3px solid var(--accent2); line-height:1.4;
+}
+
+.note-figure { margin:1.8rem 0; text-align:center; }
+.note-figure img { width:100%; border-radius:8px; border:1px solid var(--border); display:block; }
+.note-figure figcaption { font-size:12.5px; color:var(--text3); margin-top:0.7rem; }
+
+.note-callout {
+  background:var(--surface2); border:1px solid var(--border); border-left:3px solid var(--accent2);
+  border-radius:6px; padding:1.1rem 1.3rem; margin:1.4rem 0; font-size:13.5px; line-height:1.8;
+}
+.note-callout-label { font-family:var(--mono); font-size:10px; color:var(--accent2); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.4rem; }
+.note-formula {
+  font-family:var(--mono); font-size:12.5px; color:var(--text);
+  background:var(--surface); border:1px solid var(--border); border-radius:4px;
+  padding:0.7rem 1rem; margin:0.6rem 0; line-height:1.9; overflow-x:auto; white-space:nowrap;
+}
+.note-formula .c { color:var(--text3); }
+
+.note-table-wrap { overflow-x:auto; margin:1.5rem 0; }
+.note-table { width:100%; border-collapse:collapse; font-size:13px; min-width:520px; }
+.note-table th, .note-table td { border-bottom:1px solid var(--border); padding:0.7rem 0.9rem; text-align:left; vertical-align:top; line-height:1.6; }
+.note-table thead th { font-family:var(--mono); font-size:11px; letter-spacing:0.05em; color:var(--accent2); background:var(--accent-light); font-weight:500; }
+.note-table tbody th { font-weight:500; color:var(--text); white-space:nowrap; background:var(--surface2); }
+.note-table td { color:var(--text2); }
+.note-table .hl { color:var(--text); font-weight:500; white-space:nowrap; }
+
+.note-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:0.9rem; margin:1.4rem 0; }
+.note-card { background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:1rem 1.1rem; }
+.note-card-k { font-family:var(--mono); font-size:10px; color:var(--accent2); letter-spacing:0.08em; margin-bottom:0.3rem; }
+.note-card-t { font-size:13.5px; font-weight:500; color:var(--text); margin-bottom:0.35rem; }
+.note-card-d { font-size:12.5px; color:var(--text2); line-height:1.65; }
+
+/* research card: problem / idea / limit */
+.rs-card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:1.3rem 1.5rem; margin:1.2rem 0; }
+.rs-head { display:flex; align-items:baseline; gap:0.7rem; flex-wrap:wrap; margin-bottom:0.8rem; }
+.rs-name { font-family:var(--mono); font-size:14px; font-weight:500; color:var(--accent); }
+.rs-full { font-size:12px; color:var(--text3); }
+.rs-row { display:grid; grid-template-columns:4.2rem 1fr; gap:0.8rem; font-size:13.5px; line-height:1.75; padding:0.35rem 0; }
+.rs-row + .rs-row { border-top:1px dashed var(--border); }
+.rs-k { font-family:var(--mono); font-size:10.5px; letter-spacing:0.06em; padding-top:4px; }
+.rs-k.p { color:var(--amber); } .rs-k.i { color:var(--green); } .rs-k.l { color:#a03a3a; }
+.rs-v { color:var(--text2); }
+
+/* evolution timeline */
+.evo { position:relative; margin:1.6rem 0 0.5rem; padding-left:1.6rem; }
+.evo::before { content:''; position:absolute; left:5px; top:6px; bottom:6px; width:1px; background:var(--border2); }
+.evo-step { position:relative; margin-bottom:1.8rem; scroll-margin-top:90px; }
+.evo-step:last-child { margin-bottom:0; }
+.evo-step::before {
+  content:''; position:absolute; left:-1.6rem; top:7px;
+  width:11px; height:11px; border-radius:50%; background:var(--bg); border:2px solid var(--accent2);
+}
+.evo-name { font-family:var(--mono); font-size:13.5px; font-weight:500; color:var(--accent); }
+.evo-fix { font-family:var(--mono); font-size:10.5px; color:var(--text3); margin:0.1rem 0 0.5rem; }
+.evo-step .rs-row { padding:0.25rem 0; }
+
+.series-nav { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:3rem; }
+.series-nav-item {
+  border:1px solid var(--border); border-radius:8px; padding:1rem 1.2rem;
+  background:var(--surface); cursor:pointer; transition:border-color 0.2s;
+}
+.series-nav-item:hover { border-color:var(--accent2); }
+.series-nav-item.next { text-align:right; }
+.series-nav-item.disabled { cursor:default; opacity:0.5; }
+.series-nav-item.disabled:hover { border-color:var(--border); }
+.series-nav-k { font-family:var(--mono); font-size:10px; color:var(--text3); letter-spacing:0.1em; }
+.series-nav-t { font-size:13.5px; color:var(--text); margin-top:0.2rem; }
+
 @media(max-width:768px){
   .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+@media(max-width:600px){
+  .note-series { padding:1.4rem 1.2rem 1rem; }
+  .note-date { display:none; }
+  .rs-row { grid-template-columns:1fr; gap:0.1rem; }
+  .series-nav { grid-template-columns:1fr; }
 }
 
 @media(max-width:680px){
@@ -282,6 +419,7 @@ footer {
   <ul class="nav-links" id="nav-main-links">
     <li><a onclick="scrollToId('about')">About</a></li>
     <li><a onclick="scrollToId('research-list')">Research</a></li>
+    <li><a onclick="scrollToId('notes-list')">Notes</a></li>
     <li><a onclick="scrollToId('apps-list')">Apps</a></li>
   </ul>
   <div style="display:flex;align-items:center;gap:1rem;">
@@ -388,6 +526,10 @@ footer {
 
           <div class="cv-section">
             <h3 class="cv-heading">💼 Work Experience</h3>
+            <div class="cv-item">
+              <div class="cv-title">SoC Simulation Team</div>
+              <div class="cv-meta">FADU, South Korea <span style="margin:0 8px; color:var(--border2);">|</span> <span class="date">2026.11 — Present</span></div>
+            </div>
             <div class="cv-item">
               <div class="cv-title">Research Intern</div>
               <div class="cv-meta">System Software Lab in Ajou University, South Korea <span style="margin:0 8px; color:var(--border2);">|</span> <span class="date">2023 — 2024</span></div>
@@ -499,6 +641,58 @@ footer {
           </div>
         </div>
         <div class="paper-card-arrow">→</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STUDY NOTES
+       새 글 추가 방법:
+       1) 아래 시리즈 블록에 .note-row 하나 추가 (onclick="showPage('page-xxx')")
+       2) 파일 하단 "NOTE PAGES" 영역에 page-ftl-01을 복사해 id만 바꿔 새 페이지 작성
+       3) 이전/다음 글의 .series-nav 연결 갱신
+       새 시리즈는 .note-series 블록을 통째로 복사
+       ============================================================ -->
+  <section id="notes-list">
+    <div class="wrap">
+      <div class="fade-in">
+        <div class="section-tag">Study Notes</div>
+        <h2 class="section-title">SSD Internals</h2>
+        <p class="notes-intro">
+          SSD 내부 구조와 스펙을 주제별 시리즈로 정리하고 있습니다.
+          각 시리즈는 개요부터 세부 메커니즘 순서로 이어집니다.
+        </p>
+      </div>
+
+      <!-- SERIES: FTL -->
+      <div class="note-series fade-in">
+        <div class="note-series-head">
+          <span class="note-series-tag">SERIES</span>
+          <h3 class="note-series-title">Flash Translation Layer</h3>
+          <span class="note-series-count">1 published</span>
+        </div>
+        <p class="note-series-desc">
+          NAND 플래시의 물리적 제약을 감추고 호스트에 블록 디바이스처럼 보이게 만드는 SSD 펌웨어 계층, FTL을 기능별로 살펴봅니다.
+        </p>
+
+        <div class="note-row" onclick="showPage('page-ftl-01')">
+          <span class="note-num">01</span>
+          <div class="note-row-body">
+            <div class="note-row-title">FTL Overview — 주소 재매핑과 매핑 단위의 진화</div>
+            <div class="note-row-sub">Block vs Page Mapping · DFTL · LazyFTL · BAST · FAST · LAST</div>
+          </div>
+          <span class="note-date">2026.12.02</span>
+          <span class="paper-card-arrow">→</span>
+        </div>
+
+        <div class="note-row is-upcoming">
+          <span class="note-num">02</span>
+          <div class="note-row-body">
+            <div class="note-row-title">Garbage Collection</div>
+            <div class="note-row-sub">Victim selection · Valid page migration · Write amplification</div>
+          </div>
+          <span class="note-soon">Coming soon</span>
+        </div>
       </div>
     </div>
   </section>
@@ -1062,6 +1256,362 @@ footer {
   </div>
 </div>
 
+<!-- ============================================================
+     NOTE PAGES
+     ============================================================ -->
+<div id="page-ftl-01" class="page">
+  <div class="detail-page">
+    <div class="detail-inner">
+      <div class="detail-badges anim">
+        <span class="paper-badge badge-systor">FTL Series · 01</span>
+        <span class="paper-badge badge-kcc">Study Note</span>
+      </div>
+      <h1 class="detail-title anim">FTL Overview:<br>주소 재매핑과 매핑 단위의 진화</h1>
+      <div class="detail-meta anim">
+        2026.12.02 &nbsp;·&nbsp; Address Mapping &nbsp;·&nbsp; Block / Page Mapping &nbsp;·&nbsp; DFTL &nbsp;·&nbsp; Hybrid FTL
+      </div>
+
+      <div class="note-toc anim">
+        <div class="note-toc-label">On this page</div>
+        <ol>
+          <li><a onclick="scrollToId('ftl01-s1')"><span>01</span>FTL이란 무엇이며 왜 필요한가</a></li>
+          <li><a onclick="scrollToId('ftl01-s2')"><span>02</span>논리 주소와 물리 주소의 변환 기초</a></li>
+          <li><a onclick="scrollToId('ftl01-s3')"><span>03</span>매핑 단위에 따른 분류: Block-level vs. Page-level</a></li>
+          <li><a onclick="scrollToId('ftl01-s4')"><span>04</span>Page-level Mapping FTL의 동작과 연구 발전</a></li>
+          <li><a onclick="scrollToId('ftl01-s5')"><span>05</span>Block-level Mapping과 Hybrid 기법의 진화</a></li>
+        </ol>
+      </div>
+
+      <div class="detail-divider"></div>
+
+      <!-- 01 -->
+      <section class="note-section anim" id="ftl01-s1">
+        <h2 class="note-h2"><span class="num">01</span>FTL이란 무엇이며 왜 필요한가</h2>
+        <div class="note-body">
+          <p>HDD는 데이터가 저장된 위치에 새 데이터를 바로 덮어쓰는 <strong>In-place Update</strong>가 가능하다.
+          덕분에 호스트 파일 시스템이 쓰는 논리 주소(LBA)가 HDD 내부의 물리 섹터·블록 번호와 사실상 1:1로 대응해도 문제가 없었다.</p>
+          <p>반면 SSD의 저장 매체인 NAND 플래시는 이미 기록된 셀 위에 곧바로 덮어쓸 수 없다. 데이터를 수정하려면
+          비어 있는 새 페이지에 변경된 데이터를 기록(<strong>Out-of-place Update</strong>)한 뒤 기존 페이지를 Invalid 처리해야 하고,
+          그 공간을 다시 쓰려면 여러 페이지가 모인 <strong>Block 단위로 Erase</strong>를 먼저 해야 한다.
+          결과적으로 호스트가 보는 LBA와 실제 데이터가 놓인 NAND의 물리 위치는 끊임없이 달라진다.</p>
+
+          <div class="note-callout">
+            <div class="note-callout-label">HDD vs NAND Flash</div>
+            <strong>HDD</strong> — 덮어쓰기 가능 · 읽기/쓰기 단위 = 섹터 · LBA ≈ 물리 위치<br>
+            <strong>NAND</strong> — 덮어쓰기 불가 · 읽기/쓰기 = Page 단위, 지우기 = Block 단위 · LBA ↔ 물리 위치가 계속 바뀜
+          </div>
+
+          <figure class="note-figure">
+            <img src="images/ftl_update.png" alt="HDD의 In-place Update와 NAND 플래시의 Out-of-place Update 비교" loading="lazy">
+            <figcaption>[그림 1] HDD의 In-place Update와 NAND 플래시의 Out-of-place Update 비교</figcaption>
+          </figure>
+
+          <figure class="note-figure">
+            <img src="images/ftl_overview_arch.png" alt="호스트 파일 시스템과 NAND 플래시 사이에서 동작하는 FTL 구조">
+            <figcaption>[그림 2] 호스트 파일 시스템과 NAND 플래시 메모리 사이에서 동작하는 FTL의 전체 구조</figcaption>
+          </figure>
+
+          <p>이 간극을 메우는 소프트웨어 계층이 <strong>FTL(Flash Translation Layer)</strong>이다. FTL은 호스트 파일 시스템과
+          NAND 플래시 사이에 위치해 플래시 고유의 물리적 제약을 감추고, 운영체제가 쓰던 Block Device Interface를
+          수정 없이 그대로 쓸 수 있게 한다. 이를 위해 FTL은 크게 네 가지 핵심 기능을 수행한다.</p>
+
+          <div class="note-cards">
+            <div class="note-card">
+              <div class="note-card-k">CORE</div>
+              <div class="note-card-t">Address Re-mapping</div>
+              <div class="note-card-d">호스트의 논리 주소를 NAND의 물리 주소로 변환하고, 쓰기마다 매핑을 갱신한다. FTL의 가장 본질적인 기능.</div>
+            </div>
+            <div class="note-card">
+              <div class="note-card-k">ENDURANCE</div>
+              <div class="note-card-t">Wear-leveling</div>
+              <div class="note-card-d">Oxide Layer 마모로 블록당 P/E 횟수가 제한되므로, 쓰기를 전체 블록에 고르게 분산해 특정 블록의 조기 수명 종료를 막는다.</div>
+            </div>
+            <div class="note-card">
+              <div class="note-card-k">SPACE</div>
+              <div class="note-card-t">Garbage Collection</div>
+              <div class="note-card-d">Invalid 페이지가 쌓인 블록에서 Valid 페이지만 새 블록으로 옮긴 뒤, 기존 블록을 통째로 지워 가용 공간을 확보한다.</div>
+            </div>
+            <div class="note-card">
+              <div class="note-card-k">RELIABILITY</div>
+              <div class="note-card-t">Bad Block Management</div>
+              <div class="note-card-d">제조 시 초기 불량이거나 사용 중 수명이 다한 블록을 격리하고 Reserved Block으로 대체한다.</div>
+            </div>
+          </div>
+
+          <p>이 글에서는 FTL의 가장 중추적인 기능인 <strong>주소 재매핑 메커니즘</strong>과,
+          매핑 단위에 따른 주요 연구의 발전 흐름을 중심으로 살펴본다.</p>
+        </div>
+      </section>
+
+      <div class="detail-divider"></div>
+
+      <!-- 02 -->
+      <section class="note-section anim" id="ftl01-s2">
+        <h2 class="note-h2"><span class="num">02</span>논리 주소와 물리 주소의 변환 기초</h2>
+        <div class="note-body">
+          <p>호스트 파일 시스템은 데이터를 LBA 단위로 관리하며, 하나의 LBA(섹터)는 일반적으로 512 Bytes에서 크게는 4 KiB이다.
+          호스트의 읽기·쓰기 요청이 스토리지 컨트롤러로 전달되면, FTL은 내부적으로 채택한
+          <strong>Mapping Granularity</strong>에 따라 이 논리 주소를 해석해 물리 주소로 변환한다.</p>
+
+          <div class="note-callout">
+            <div class="note-callout-label">Page-level Mapping — 페이지 4 KiB, 섹터 512 B (페이지당 섹터 8개)</div>
+            <div class="note-formula">
+              LPN&nbsp;&nbsp;&nbsp;&nbsp;= LBA / 8 &nbsp;&nbsp;<span class="c">// 몇 번째 논리 페이지인가</span><br>
+              offset = LBA % 8 &nbsp;&nbsp;<span class="c">// 페이지 내부 위치</span><br>
+              PPN&nbsp;&nbsp;&nbsp;&nbsp;= MappingTable[LPN]
+            </div>
+            예: LBA 0~7 → LPN 0. 컨트롤러는 몫으로 LPN을, 나머지로 페이지 내 Offset을 즉시 계산한 뒤,
+            매핑 테이블을 조회해 실제 NAND 블록 안의 물리 페이지 번호(PPN)로 변환한다.
+          </div>
+
+          <div class="note-callout">
+            <div class="note-callout-label">Block-level Mapping</div>
+            <div class="note-formula">
+              LBA → ( LBN, offset ) &nbsp;&nbsp;<span class="c">// 논리 블록 번호 + 블록 내 오프셋</span><br>
+              PBN = MappingTable[LBN]
+            </div>
+            매핑 테이블은 논리 블록 번호(LBN)와 물리 블록 번호(PBN)를 직접 연결하고, 오프셋은 블록 안에서 그대로 유지된다.
+          </div>
+
+          <figure class="note-figure">
+            <img src="images/ftl_translate.png" alt="LBA 13 요청의 주소 변환 예시: Page-level과 Block-level" loading="lazy">
+            <figcaption>[그림 3] LBA 13 요청의 주소 변환 예시: Page-level과 Block-level</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="detail-divider"></div>
+
+      <!-- 03 -->
+      <section class="note-section anim" id="ftl01-s3">
+        <h2 class="note-h2"><span class="num">03</span>매핑 단위에 따른 분류: Block-level vs. Page-level</h2>
+        <div class="note-body">
+          <p>특정 LBA에 쓰기 요청이 들어오면 FTL은 매핑 테이블을 조회해 기존에 Old data가 매핑되어 있었는지 확인한다.
+          새 데이터는 SSD 내부 쓰기 정책에 따라 비어 있는 물리 공간에 순차적으로 <strong>Append</strong>되고,
+          매핑 엔트리는 방금 기록된 New data의 물리 주소를 가리키도록 갱신된다. 이때 매핑 테이블이 주소를 관리하는
+          단위에 따라 FTL은 블록 레벨 매핑과 페이지 레벨 매핑으로 나뉜다.</p>
+
+          <h4 class="note-h4">Block-level Mapping</h4>
+          <p>LBA를 블록 단위로 묶어 PBN과 대응시킨다. 한 블록에 수십~수백 개의 페이지가 들어가므로
+          <strong>매핑 테이블을 매우 작게</strong> 유지할 수 있다. 그러나 블록 전체가 하나의 매핑 단위라서,
+          블록 안의 극히 일부 섹터만 수정돼도 <strong>그 블록의 모든 유효 페이지를 새 Free Block으로 통째로 복사</strong>해야 한다.</p>
+
+          <h4 class="note-h4">Page-level Mapping</h4>
+          <p>LPN과 PPN을 페이지 단위로 1:1 매핑한다. 블록보다 훨씬 작은 단위로 쓰기와 갱신을 처리하므로
+          <strong>Small-size Write 워크로드를 유연하고 효율적으로</strong> 처리할 수 있다. 다만 관리 대상이 페이지 수만큼 늘어나
+          <strong>매핑 테이블이 방대해지고</strong> 고가의 휘발성 메모리를 많이 소모한다.</p>
+
+          <figure class="note-figure">
+            <img src="images/ftl_mapping_cost.png" alt="한 페이지를 수정할 때의 비용: Block-level은 블록 전체 복사, Page-level은 해당 페이지만 기록" loading="lazy">
+            <figcaption>[그림 4] 한 페이지를 수정할 때의 비용: Block-level은 블록 전체 복사, Page-level은 해당 페이지만 기록</figcaption>
+          </figure>
+
+          <h4 class="note-h4">메모리 요구량 비교</h4>
+
+          <div class="note-callout">
+            <div class="note-callout-label">메모리 요구량 계산</div>
+            가정: 전체 용량 32 GiB (2<sup>35</sup> B) · 블록 128 KiB (2<sup>17</sup> B) · 페이지 2 KiB (2<sup>11</sup> B, 블록당 64페이지) · 엔트리 4 B
+            <div class="note-formula">
+              Block-level : 2<sup>35</sup> / 2<sup>17</sup> = 2<sup>18</sup> (256K) entries × 4 B = <strong>1 MiB</strong><br>
+              Page-level&nbsp; : 2<sup>35</sup> / 2<sup>11</sup> = 2<sup>24</sup> (16M)&nbsp; entries × 4 B = <strong>64 MiB</strong>
+            </div>
+            동일 조건에서 페이지 레벨 매핑 테이블이 <strong>64배</strong> 더 큰 메모리를 요구하며, 용량이 TB 단위로 커질수록 격차는 더 벌어진다.
+          </div>
+
+          <div class="note-table-wrap">
+            <table class="note-table">
+              <thead>
+                <tr><th>비교 항목</th><th>Block-level Mapping</th><th>Page-level Mapping</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>매핑 단위</th><td>블록 (LBN ↔ PBN)</td><td>페이지 (LPN ↔ PPN)</td></tr>
+                <tr><th>엔트리 수 (32 GiB)</th><td>2<sup>35</sup> / 2<sup>17</sup> = 256K</td><td>2<sup>35</sup> / 2<sup>11</sup> = 16M</td></tr>
+                <tr><th>테이블 크기 (4 B)</th><td class="hl">1 MiB</td><td class="hl">64 MiB (×64)</td></tr>
+                <tr><th>핵심 장점</th><td>DRAM/SRAM 점유가 낮아 하드웨어 비용 절감</td><td>소규모 랜덤 쓰기 성능이 뛰어나고 공간 활용이 유연</td></tr>
+                <tr><th>주요 단점</th><td>일부 페이지만 수정해도 블록 전체 복사 오버헤드</td><td>고용량 SSD에서 매핑 테이블 메모리 부담·복구 시간 증가</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <div class="detail-divider"></div>
+
+      <!-- 04 -->
+      <section class="note-section anim" id="ftl01-s4">
+        <h2 class="note-h2"><span class="num">04</span>Page-level Mapping FTL의 동작과 연구 발전</h2>
+        <div class="note-body">
+          <h4 class="note-h4" style="margin-top:0;">OOB 영역과 전원 차단 복구</h4>
+          <p>순수 페이지 레벨 매핑 FTL은 쓰기 요청이 오면 비어 있는 PPN을 할당받아 데이터를 기록한다. 이때 페이지 본문뿐 아니라
+          메타데이터용 예비 공간인 <strong>OOB(Out-Of-Band)</strong> 영역에 해당 데이터의 LPN을 함께 기록한다.</p>
+
+          <div class="note-cards">
+            <div class="note-card">
+              <div class="note-card-k">WHY LPN IN OOB · 1</div>
+              <div class="note-card-t">GC 시 유효성 판별</div>
+              <div class="note-card-d">물리 페이지 → LPN을 거꾸로 따라가는 Reverse Mapping으로, 그 페이지가 아직 최신 Valid 데이터인지 판별한다.</div>
+            </div>
+            <div class="note-card">
+              <div class="note-card-k">WHY LPN IN OOB · 2</div>
+              <div class="note-card-t">매핑 테이블 복구</div>
+              <div class="note-card-d">전원 차단으로 휘발성 메모리의 매핑 테이블이 사라져도, NAND를 스캔해 테이블을 재구성할 수 있다.</div>
+            </div>
+          </div>
+
+          <p>복구 시 같은 LPN을 가진 페이지가 여러 개 발견될 수 있으므로, OOB에는 쓰기 순서를 나타내는
+          <strong>Sequence Number</strong>도 함께 기록하고, 중복 LPN 중 시퀀스 번호가 가장 높은 페이지를 최신 데이터로 채택한다.
+          하지만 전체 페이지의 OOB를 일일이 읽는 작업은 용량이 클수록 막대한 시간이 걸린다. 이를 줄이기 위한 기법은 다음과 같다.</p>
+
+          <div class="note-cards">
+            <div class="note-card">
+              <div class="note-card-k">RECOVERY</div>
+              <div class="note-card-t">Summary Page</div>
+              <div class="note-card-d">데이터 블록의 마지막 페이지에 블록 내 모든 페이지의 LPN·시퀀스 정보를 모아 두어, 블록당 요약 페이지 하나만 읽고 복구한다.</div>
+            </div>
+            <div class="note-card">
+              <div class="note-card-k">RECOVERY</div>
+              <div class="note-card-t">Free Block Seal</div>
+              <div class="note-card-d">아직 쓰이지 않은 Free Block의 첫 페이지 OOB에 식별 플래그를 남겨, 복구 스캔에서 즉시 건너뛴다.</div>
+            </div>
+          </div>
+
+          <figure class="note-figure">
+            <img src="images/ftl_oob.png" alt="OOB 영역의 구성과 Sequence Number · Summary Page · Seal을 이용한 복구" loading="lazy">
+            <figcaption>[그림 5] OOB 영역의 구성과 Sequence Number · Summary Page · Seal을 이용한 복구</figcaption>
+          </figure>
+
+          <h4 class="note-h4">메모리 한계와 복구 지연을 극복하기 위한 주요 연구</h4>
+
+          <div class="rs-card">
+            <div class="rs-head"><span class="rs-name">DFTL</span><span class="rs-full">Demand-based FTL</span></div>
+            <div class="rs-row"><span class="rs-k p">PROBLEM</span><span class="rs-v">페이지 레벨 매핑의 본질적 한계인 거대한 매핑 테이블 크기.</span></div>
+            <div class="rs-row"><span class="rs-k i">IDEA</span><span class="rs-v">
+              한 번 참조된 데이터는 가까운 미래에 다시 참조된다는 <strong>Temporal Locality</strong>를 활용한다.
+              전체 매핑 테이블을 DRAM에 두지 않고, 활발히 쓰이는 엔트리만 <strong>Cached Mapping Table(CMT)</strong>에 올리며,
+              나머지는 NAND 안의 <strong>Translation Blocks</strong>에 저장한다. 휘발성 메모리에는 원하는 LPN의 매핑이 어느 번역 페이지에
+              있는지 알려주는 <strong>Global Translation Directory(GTD)</strong>를 유지한다. 캐시가 차면 사용 빈도가 낮은 엔트리를
+              Evict하고, 필요한 엔트리가 없을 때만 플래시에서 Fetch한다.</span></div>
+            <div class="rs-row"><span class="rs-k l">LIMIT</span><span class="rs-v">
+              모든 페이지를 개별 엔트리로 매핑하므로, Sequential Read에서도 매번 번역 페이지를 읽어와야 해 읽기 지연과 캐시 낭비가 생긴다.</span></div>
+          </div>
+
+          <figure class="note-figure">
+            <img src="images/ftl_dftl_arch.png" alt="DFTL 아키텍처: CMT, GTD, Translation Blocks, Data Blocks">
+            <figcaption>[그림 6] 시간적 지역성을 활용해 매핑 엔트리를 온디맨드로 캐싱하는 DFTL 아키텍처</figcaption>
+          </figure>
+
+          <div class="rs-card">
+            <div class="rs-head"><span class="rs-name">Convertible FTL</span></div>
+            <div class="rs-row"><span class="rs-k p">PROBLEM</span><span class="rs-v">DFTL의 순차 읽기 비효율.</span></div>
+            <div class="rs-row"><span class="rs-k i">IDEA</span><span class="rs-v">
+              접근 패턴에 따라 매핑 방식을 유동적으로 전환한다.
+              <br>① GC 시 논리적으로 연속된 Cold 페이지를 하나의 물리 블록에 모아 <strong>캐시된 블록 매핑 테이블</strong>로 관리해 순차 접근 효율을 높인다.
+              <br>② 처음부터 순차 쓰기로 물리적으로 연속 저장된 페이지는 엔트리에 <strong>Consecutive 필드</strong>를 추가해
+              "특정 LPN부터 연속 N개 페이지" 형태로 압축 관리한다.</span></div>
+          </div>
+
+          <div class="rs-card">
+            <div class="rs-head"><span class="rs-name">LazyFTL</span></div>
+            <div class="rs-row"><span class="rs-k p">PROBLEM</span><span class="rs-v">
+              DFTL 계열은 최신 매핑 변경이 캐시에만 있다가 전원 차단 시 유실될 수 있고, 이를 복원하려면 수만 개 데이터 페이지의 OOB를 전수 조사해야 해 복구 시간이 급증한다.</span></div>
+            <div class="rs-row"><span class="rs-k i">IDEA</span><span class="rs-v">
+              플래시를 <strong>Data Region · Map Region · Update Region</strong>(극소수 블록)으로 나누고, 매핑 테이블도 과거 시점과 최신 시점으로 이원화한다.
+              현재 시점을 T라 할 때 주기 K마다 업데이트 매핑 테이블을 글로벌 매핑 테이블로 <strong>Lazy Update</strong>하므로,
+              T−K 시점까지의 매핑은 플래시에 안전하게 보존된다. T 시점의 신규 쓰기·GC 데이터는 소규모 Update Region에만 기록되므로,
+              장애가 나도 이 영역만 빠르게 스캔해 복구를 끝낼 수 있다.</span></div>
+          </div>
+
+          <figure class="note-figure">
+            <img src="images/ftl_lazyftl.png" alt="LazyFTL의 영역 분리와 Lazy Update 구조" loading="lazy">
+            <figcaption>[그림 7] LazyFTL의 영역 분리와 Lazy Update 구조</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="detail-divider"></div>
+
+      <!-- 05 -->
+      <section class="note-section anim" id="ftl01-s5">
+        <h2 class="note-h2"><span class="num">05</span>Block-level Mapping과 Hybrid 기법의 진화</h2>
+        <div class="note-body">
+          <p>블록 레벨 매핑(Vanilla FTL)은 메모리 효율이 뛰어나지만, 블록 내 데이터 하나만 바뀌어도 블록 전체를 새 Free Block으로
+          옮겨야 하는 복사 오버헤드가 크다. 그래서 <strong>블록 매핑을 기본 골격으로 두되, 변경된 데이터만 별도 버퍼 블록에 페이지 단위로
+          기록하는 Hybrid 매핑</strong> 기법들이 발전해 왔다. 각 기법은 앞 기법의 한계를 해결하는 방향으로 이어진다.</p>
+
+          <h4 class="note-h4">Log Block Merge의 세 가지 유형</h4>
+          <div class="note-table-wrap">
+            <table class="note-table">
+              <thead><tr><th>유형</th><th>발생 조건</th><th>동작</th><th>비용</th></tr></thead>
+              <tbody>
+                <tr><th>Switch Merge</th><td>로그 블록이 모든 페이지를 제 순서대로 채움</td><td>기존 데이터 블록을 버리고 로그 블록을 데이터 블록으로 전환</td><td class="hl">복사 없음</td></tr>
+                <tr><th>Partial Merge</th><td>로그 블록이 순서대로 일부만 채워짐</td><td>데이터 블록의 유효 페이지를 로그 블록 빈 공간으로 복사</td><td class="hl">중간</td></tr>
+                <tr><th>Full Merge</th><td>로그 블록 내 순서가 뒤섞임</td><td>양쪽 유효 페이지를 모두 모아 새 블록에 기록</td><td class="hl">가장 큼</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <figure class="note-figure">
+            <img src="images/ftl_merge.png" alt="Log Block Merge의 세 가지 유형과 비용" loading="lazy">
+            <figcaption>[그림 8] Log Block Merge의 세 가지 유형과 비용</figcaption>
+          </figure>
+
+          <h4 class="note-h4">기법별 발전 흐름</h4>
+          <div class="evo">
+            <div class="evo-step">
+              <div class="evo-name">Replacement Block Scheme</div>
+              <div class="evo-fix">가장 초기의 접근</div>
+              <div class="rs-row"><span class="rs-k i">IDEA</span><span class="rs-v">페이지가 수정되면 블록 전체를 복사하지 않고, 데이터 블록에 연결된 Replacement Block 체인의 <strong>같은 페이지 오프셋</strong>에 수정 데이터만 기록한다. 프리 블록이 부족해지면 흩어진 유효 페이지를 하나로 Merge한다.</span></div>
+              <div class="rs-row"><span class="rs-k l">LIMIT</span><span class="rs-v">같은 오프셋 수정이 반복되면 체인이 끝없이 길어지고, 빈 공간이 방치돼 공간 활용률이 낮으며, 읽을 때 체인을 순차 탐색해야 한다.</span></div>
+            </div>
+            <div class="evo-step">
+              <div class="evo-name">BAST — Log Block Scheme</div>
+              <div class="evo-fix">fixes → 체인 탐색 비효율</div>
+              <div class="rs-row"><span class="rs-k i">IDEA</span><span class="rs-v">데이터 블록마다 <strong>1:1 전담 Log Block</strong>을 할당하고, 로그 블록 내부는 페이지 매핑으로 처음부터 순차 Append-only 기록한다. 로그 블록이 차면 Switch / Partial / Full Merge로 정리한다.</span></div>
+              <div class="rs-row"><span class="rs-k l">LIMIT</span><span class="rs-v">로그 블록 수는 한정적이라, 그보다 많은 데이터 블록에 번갈아 쓰기가 오면 병합이 끝없이 반복되는 <strong>Log Block Thrashing</strong>이 발생한다.</span></div>
+            </div>
+            <div class="evo-step">
+              <div class="evo-name">FAST — Fully Associative Sector Translation</div>
+              <div class="evo-fix">fixes → Log Block Thrashing</div>
+              <div class="rs-row"><span class="rs-k i">IDEA</span><span class="rs-v">1:1 전담 제약을 없애 모든 데이터 블록이 로그 블록을 <strong>N:M으로 공유</strong>한다. 순차 쓰기는 전용 Sequential Log Block으로 보내 Switch Merge를 유도하고, 랜덤 쓰기만 공유 Random Log Block에 수용한다.</span></div>
+              <div class="rs-row"><span class="rs-k l">LIMIT</span><span class="rs-v">한 랜덤 로그 블록에 여러 데이터 블록의 페이지가 섞여, 주소 탐색 시 페이지 매핑 테이블 전체를 스캔해야 하고, 병합 시 연관된 모든 데이터 블록을 함께 처리해야 해 작업별 성능 편차가 극심하다.</span></div>
+              <figure class="note-figure">
+            <img src="images/ftl_bast_fast.png" alt="BAST의 1:1 전담 구조와 FAST의 N:M 공유 구조 비교" loading="lazy">
+            <figcaption>[그림 9] BAST의 1:1 전담 구조와 FAST의 N:M 공유 구조 비교</figcaption>
+          </figure>
+            </div>
+            <div class="evo-step">
+              <div class="evo-name">Reconfigurable FTL</div>
+              <div class="evo-fix">fixes → FAST의 과도한 연관도</div>
+              <div class="rs-row"><span class="rs-k i">IDEA</span><span class="rs-v">인접한 N개 데이터 블록을 하나의 <strong>Super-block</strong>으로 묶고, 로그 블록 공유 범위를 그 안으로 제한해 스래싱 억제와 병합 비용 사이의 균형을 맞춘다.</span></div>
+            </div>
+            <div class="evo-step">
+              <div class="evo-name">Chameleon</div>
+              <div class="evo-fix">fixes → 비싼 Full Merge</div>
+              <div class="rs-row"><span class="rs-k i">IDEA</span><span class="rs-v">랜덤 로그 블록을 바로 데이터 블록과 Full Merge하는 대신, 무효 페이지가 많은 랜덤 로그 블록끼리 먼저 <strong>Compaction</strong>해 유효 페이지를 모음으로써 불필요한 데이터 블록 병합을 지연시킨다.</span></div>
+            </div>
+            <div class="evo-step">
+              <div class="evo-name">LAST — Locality-Aware Sector Translation</div>
+              <div class="evo-fix">fixes → 랜덤 영역 내 갱신 빈도 차이</div>
+              <div class="rs-row"><span class="rs-k i">IDEA</span><span class="rs-v">랜덤 로그 버퍼를 <strong>Hot / Cold 파티션</strong>으로 다시 나눈다. 자주 수정되는 Hot 데이터를 한곳에 격리하면 같은 페이지가 덮어써져 무효화될 확률이 높아져, 병합 시 복사할 유효 페이지 수가 크게 줄어든다.</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="series-nav anim">
+        <div class="series-nav-item" onclick="goHome(); setTimeout(()=>scrollToId('notes-list'),50)">
+          <div class="series-nav-k">← SERIES</div>
+          <div class="series-nav-t">FTL 목록으로</div>
+        </div>
+        <div class="series-nav-item next disabled">
+          <div class="series-nav-k">NEXT · 02 →</div>
+          <div class="series-nav-t">Garbage Collection (준비 중)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div id="page-app1" class="page">
   <div class="detail-page">
     <div class="detail-inner">
@@ -1324,18 +1874,6 @@ window.addEventListener('hashchange', () => {
     showPage(currentHash);
   } else {
     // 해시가 없거나 잘못된 해시라면 메인으로 이동
-    goHome();
-  }
-});
-
-// 2. 브라우저의 '뒤로 가기'나 '앞으로 가기' 버튼을 눌렀을 때 대응
-window.addEventListener('hashchange', () => {
-  const hash = window.location.hash.replace('#', '');
-  
-  if (hash && document.getElementById(hash)) {
-    showPage(hash);
-  } else {
-    // 해시가 지워졌다면(메인 페이지라면) goHome()을 실행
     goHome();
   }
 });
