@@ -392,6 +392,43 @@ footer {
 .series-nav-k { font-family:var(--mono); font-size:10px; color:var(--text3); letter-spacing:0.1em; }
 .series-nav-t { font-size:13.5px; color:var(--text); margin-top:0.2rem; }
 
+/* collapsible series */
+.note-series-head {
+  width:100%; background:none; border:none; padding:0; margin:0;
+  font:inherit; color:inherit; text-align:left; cursor:pointer;
+}
+.note-series-head:focus-visible { outline:2px solid var(--accent2); outline-offset:6px; border-radius:4px; }
+.note-series-chev {
+  font-family:var(--mono); font-size:17px; margin-left:0.2rem; color:var(--text3);
+  transition:transform 0.3s ease, color 0.2s; display:inline-block; line-height:1;
+}
+.note-series-head:hover .note-series-chev { color:var(--accent2); }
+.note-series.open .note-series-chev { transform:rotate(180deg); }
+.note-series-desc { margin-bottom:0.6rem; }
+.note-series-body { display:grid; grid-template-rows:0fr; transition:grid-template-rows 0.35s ease; }
+.note-series.open .note-series-body { grid-template-rows:1fr; }
+.note-series-inner { overflow:hidden; min-height:0; }
+.note-series.open .note-series-inner { padding-top:0.4rem; }
+
+/* ordered steps & references */
+.note-steps { list-style:none; counter-reset:st; margin:1rem 0 1.4rem; display:flex; flex-direction:column; gap:0.55rem; }
+.note-steps li { counter-increment:st; position:relative; padding-left:2.2rem; line-height:1.75; }
+.note-steps li::before {
+  content:counter(st); position:absolute; left:0; top:0.2rem;
+  width:1.45rem; height:1.45rem; border-radius:50%;
+  background:var(--accent-light); border:1px solid rgba(58,58,140,0.2);
+  font-family:var(--mono); font-size:11px; color:var(--accent2);
+  display:flex; align-items:center; justify-content:center;
+}
+.note-refs {
+  margin-top:3rem; padding:1.3rem 1.5rem; border:1px solid var(--border); border-radius:8px;
+  background:var(--surface); font-size:12.5px; color:var(--text2); line-height:1.75;
+}
+.note-refs-label { font-family:var(--mono); font-size:10px; color:var(--text3); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:0.6rem; }
+.note-refs p { margin-bottom:0.6rem; }
+.note-refs ol { padding-left:1.2rem; display:flex; flex-direction:column; gap:0.3rem; }
+.note-table td[rowspan] { vertical-align:middle; color:var(--text); font-weight:500; }
+
 @media(max-width:768px){
   .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
 }
@@ -665,35 +702,103 @@ footer {
       </div>
 
       <!-- SERIES: FTL -->
-      <div class="note-series fade-in">
-        <div class="note-series-head">
+      <div class="note-series fade-in" id="series-ftl">
+        <button type="button" class="note-series-head" onclick="toggleSeries('series-ftl')" aria-expanded="false">
           <span class="note-series-tag">SERIES</span>
           <h3 class="note-series-title">Flash Translation Layer</h3>
-          <span class="note-series-count">1 published</span>
-        </div>
-        <p class="note-series-desc">
-          NAND 플래시의 물리적 제약을 감추고 호스트에 블록 디바이스처럼 보이게 만드는 SSD 펌웨어 계층, FTL을 기능별로 살펴봅니다.
-        </p>
-
-        <div class="note-row" onclick="showPage('page-ftl-01')">
-          <span class="note-num">01</span>
-          <div class="note-row-body">
-            <div class="note-row-title">FTL Overview — 주소 재매핑과 매핑 단위의 진화</div>
-            <div class="note-row-sub">Block vs Page Mapping · DFTL · LazyFTL · BAST · FAST · LAST</div>
+          <span class="note-series-count">5 notes</span>
+          <span class="note-series-chev">▾</span>
+        </button>
+        <p class="note-series-desc">NAND 플래시의 물리적 제약을 감추고 호스트에 블록 디바이스처럼 보이게 만드는 SSD 펌웨어 계층, FTL을 기능별로 살펴봅니다.</p>
+        <div class="note-series-body"><div class="note-series-inner">
+          <div class="note-row" onclick="showPage('page-ftl-01')">
+            <span class="note-num">01</span>
+            <div class="note-row-body">
+              <div class="note-row-title">FTL Overview — 주소 재매핑과 매핑 단위의 진화</div>
+              <div class="note-row-sub">Block vs Page Mapping · DFTL · LazyFTL · BAST · FAST · LAST</div>
+            </div>
+            <span class="paper-card-arrow">→</span>
           </div>
-          <span class="note-date">2026.12.02</span>
-          <span class="paper-card-arrow">→</span>
-        </div>
-
-        <div class="note-row is-upcoming">
-          <span class="note-num">02</span>
-          <div class="note-row-body">
-            <div class="note-row-title">Garbage Collection</div>
-            <div class="note-row-sub">Victim selection · Valid page migration · Write amplification</div>
+          <div class="note-row" onclick="showPage('page-ftl-02')">
+            <span class="note-num">02</span>
+            <div class="note-row-body">
+              <div class="note-row-title">Garbage Collection</div>
+              <div class="note-row-sub">Bimodal Distribution · Age Sort · DAC · Greedy · Cost-Benefit</div>
+            </div>
+            <span class="paper-card-arrow">→</span>
           </div>
-          <span class="note-soon">Coming soon</span>
-        </div>
+          <div class="note-row" onclick="showPage('page-ftl-03')">
+            <span class="note-num">03</span>
+            <div class="note-row-body">
+              <div class="note-row-title">Wear-Leveling</div>
+              <div class="note-row-sub">Round-Robin · CICL · CAT · Hot-Cold Swapping · Dual-Pool</div>
+            </div>
+            <span class="paper-card-arrow">→</span>
+          </div>
+          <div class="note-row" onclick="showPage('page-ftl-04')">
+            <span class="note-num">04</span>
+            <div class="note-row-body">
+              <div class="note-row-title">Vanilla FTL</div>
+              <div class="note-row-sub">Block Mapping · Map Block · Write Buffer · Checkpoint · ftl_open</div>
+            </div>
+            <span class="paper-card-arrow">→</span>
+          </div>
+          <div class="note-row" onclick="showPage('page-ftl-05')">
+            <span class="note-num">05</span>
+            <div class="note-row-body">
+              <div class="note-row-title">Bad Block Management</div>
+              <div class="note-row-sub">X-BMS · Default Mapping · Remapping · Runtime Bad Block</div>
+            </div>
+            <span class="paper-card-arrow">→</span>
+          </div>
+        </div></div>
       </div>
+
+      <!-- SERIES: NAND -->
+      <div class="note-series fade-in" id="series-nand">
+        <button type="button" class="note-series-head" onclick="toggleSeries('series-nand')" aria-expanded="false">
+          <span class="note-series-tag">SERIES</span>
+          <h3 class="note-series-title">NAND Flash Memory</h3>
+          <span class="note-series-count">4 notes</span>
+          <span class="note-series-chev">▾</span>
+        </button>
+        <p class="note-series-desc">FTL 아래에서 실제로 데이터를 저장하는 NAND의 cell 구조와 erase · program · read 동작, multi-level cell, 3D NAND까지 정리합니다.</p>
+        <div class="note-series-body"><div class="note-series-inner">
+          <div class="note-row" onclick="showPage('page-nand-01')">
+            <span class="note-num">01</span>
+            <div class="note-row-body">
+              <div class="note-row-title">NAND Cell 구조</div>
+              <div class="note-row-sub">Floating Gate · Threshold Voltage · String · Page · Block</div>
+            </div>
+            <span class="paper-card-arrow">→</span>
+          </div>
+          <div class="note-row" onclick="showPage('page-nand-02')">
+            <span class="note-num">02</span>
+            <div class="note-row-body">
+              <div class="note-row-title">NAND Operation — SLC의 Erase · Program · Read</div>
+              <div class="note-row-sub">F-N Tunneling · Self-boosting · ISPP · Chip-level</div>
+            </div>
+            <span class="paper-card-arrow">→</span>
+          </div>
+          <div class="note-row" onclick="showPage('page-nand-03')">
+            <span class="note-num">03</span>
+            <div class="note-row-body">
+              <div class="note-row-title">Multi-Level Cell — MLC · TLC</div>
+              <div class="note-row-sub">Page Mapping · Hidden Area · n-bit Trade-off</div>
+            </div>
+            <span class="paper-card-arrow">→</span>
+          </div>
+          <div class="note-row" onclick="showPage('page-nand-04')">
+            <span class="note-num">04</span>
+            <div class="note-row-body">
+              <div class="note-row-title">Charge Trap Flash와 3D NAND</div>
+              <div class="note-row-sub">Floating Gate 한계 · CTF · Vertical String</div>
+            </div>
+            <span class="paper-card-arrow">→</span>
+          </div>
+        </div></div>
+      </div>
+
     </div>
   </section>
 
@@ -1268,7 +1373,7 @@ footer {
       </div>
       <h1 class="detail-title anim">FTL Overview:<br>주소 재매핑과 매핑 단위의 진화</h1>
       <div class="detail-meta anim">
-        2026.12.02 &nbsp;·&nbsp; Address Mapping &nbsp;·&nbsp; Block / Page Mapping &nbsp;·&nbsp; DFTL &nbsp;·&nbsp; Hybrid FTL
+        Address Mapping &nbsp;·&nbsp; Block / Page Mapping &nbsp;·&nbsp; DFTL &nbsp;·&nbsp; Hybrid FTL
       </div>
 
       <div class="note-toc anim">
@@ -1599,13 +1704,1450 @@ footer {
       </section>
 
       <div class="series-nav anim">
-        <div class="series-nav-item" onclick="goHome(); setTimeout(()=>scrollToId('notes-list'),50)">
+        <div class="series-nav-item" onclick="goSeries('series-ftl')">
           <div class="series-nav-k">← SERIES</div>
           <div class="series-nav-t">FTL 목록으로</div>
         </div>
-        <div class="series-nav-item next disabled">
+        <div class="series-nav-item next" onclick="showPage('page-ftl-02')">
           <div class="series-nav-k">NEXT · 02 →</div>
-          <div class="series-nav-t">Garbage Collection (준비 중)</div>
+          <div class="series-nav-t">Garbage Collection</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-ftl-02" class="page">
+  <div class="detail-page">
+    <div class="detail-inner">
+      <div class="detail-badges anim">
+        <span class="paper-badge badge-systor">FTL Series · 02</span>
+        <span class="paper-badge badge-kcc">Study Note</span>
+      </div>
+      <h1 class="detail-title anim">Garbage Collection:<br>Victim 선택과 데이터 클러스터링</h1>
+      <div class="detail-meta anim">
+        Page-level GC &nbsp;·&nbsp; Bimodal Distribution &nbsp;·&nbsp; Age Sort · DAC &nbsp;·&nbsp; Greedy · Cost-Benefit
+      </div>
+
+      <div class="note-toc anim">
+        <div class="note-toc-label">On this page</div>
+        <ol>
+          <li><a onclick="scrollToId('ftl02-s1')"><span>01</span>Page-level Mapping FTL과 GC의 필요성</a></li>
+          <li><a onclick="scrollToId('ftl02-s2')"><span>02</span>GC의 핵심 설계 이슈와 Bimodal Distribution</a></li>
+          <li><a onclick="scrollToId('ftl02-s3')"><span>03</span>Data Clustering: Age Sort와 DAC</a></li>
+          <li><a onclick="scrollToId('ftl02-s4')"><span>04</span>Victim Block Selection: Greedy와 Cost-Benefit</a></li>
+        </ol>
+      </div>
+
+      <div class="detail-divider"></div>
+
+      <section class="note-section anim" id="ftl02-s1">
+        <h2 class="note-h2"><span class="num">01</span>Page-level Mapping FTL과 GC의 필요성</h2>
+        <div class="note-body">
+          <p>Block-level FTL의 GC가 주로 merge 과정으로 이루어진다면, 현대 고성능 SSD는 높은 쓰기 성능과 유연성을 위해
+          <strong>page-level mapping table</strong>을 채택하고 그에 맞는 GC를 수행한다. NAND는 <strong>in-place update가 불가능</strong>하므로,
+          특정 논리 주소에 write 요청이 오면 FTL은 기존 페이지를 그대로 둔 채 빈 물리 페이지에 <strong>append-only</strong>로 기록하고
+          매핑 테이블이 새 물리 페이지를 가리키도록 갱신한다.</p>
+
+          <figure class="note-figure">
+            <img src="images/ftl_gc_01.png" alt="Page-mapped FTL의 append-only 쓰기 방식과 GC 개요" loading="lazy">
+            <figcaption>[그림 1] Page-mapped FTL의 append-only 쓰기 방식과 GC 개요</figcaption>
+          </figure>
+
+          <p>갱신이 반복되면 더 이상 참조되지 않는 <strong>invalid page</strong>가 블록 곳곳에 쌓이고, 결국 free block이 고갈된다.
+          이를 주기적으로 정리해 재사용 가능한 공간으로 회수하는 작업이 <strong>GC</strong>이며, 세 단계로 진행된다.</p>
+
+          <ol class="note-steps">
+            <li><strong>Victim 선택</strong> — 정리 대상이 될 victim block을 하나 고른다.</li>
+            <li><strong>Valid page copy</strong> — victim 안에 남은 모든 valid page를 free block으로 복사한다.</li>
+            <li><strong>Erase</strong> — valid data가 모두 옮겨진 victim block을 통째로 지워 새 free block을 확보한다.</li>
+          </ol>
+
+          <div class="note-callout">
+            <div class="note-callout-label">GC Time Overhead</div>
+            WAF 등 여러 비용이 발생하지만, 시간 관점에서 GC 비용은 두 항의 합으로 결정된다.
+            <div class="note-formula">
+              T<sub>GC</sub> = T<sub>copy</sub>(valid pages) + T<sub>erase</sub>(block)
+            </div>
+          </div>
+
+          <figure class="note-figure">
+            <img src="images/ftl_gc_02.png" alt="GC의 동작 과정과 time overhead" loading="lazy">
+            <figcaption>[그림 2] GC의 동작 과정과 time overhead</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="detail-divider"></div>
+
+      <section class="note-section anim" id="ftl02-s2">
+        <h2 class="note-h2"><span class="num">02</span>GC의 핵심 설계 이슈와 Bimodal Distribution</h2>
+        <div class="note-body">
+          <p>GC를 설계할 때는 크게 네 가지를 결정해야 한다.</p>
+
+          <div class="note-cards">
+            <div class="note-card">
+              <div class="note-card-k">WHEN</div>
+              <div class="note-card-t">언제 시작할 것인가</div>
+              <div class="note-card-d">free block이 없거나 threshold 이하일 때 즉시 수행하는 <strong>foreground GC</strong>와, host 요청이 없는 유휴 시간에 미리 정리하는 <strong>background GC</strong>.</div>
+            </div>
+            <div class="note-card">
+              <div class="note-card-k">HOW MANY</div>
+              <div class="note-card-t">한 번에 몇 블록을 회수할 것인가</div>
+              <div class="note-card-d">필요할 때마다 한 블록씩 정리하거나, free block 수가 기준치를 넘을 때까지 연속으로 회수한다.</div>
+            </div>
+            <div class="note-card">
+              <div class="note-card-k">WHICH</div>
+              <div class="note-card-t">어떤 블록을 victim으로 고를 것인가</div>
+              <div class="note-card-d">Victim selection policy. GC 효율을 좌우하는 핵심 요소.</div>
+            </div>
+            <div class="note-card">
+              <div class="note-card-k">WHERE</div>
+              <div class="note-card-t">Valid data를 어떻게 재배치할 것인가</div>
+              <div class="note-card-d">Data clustering. 이후 GC가 쉬워지도록 블록 분포를 만든다.</div>
+            </div>
+          </div>
+
+          <p>Erase 시간은 어느 블록을 고르든 같으므로, GC 효율을 높이려면 결국 <strong>복사할 valid page 수를 최소화</strong>해야 한다.
+          이를 위해서는 블록들의 valid 비율이 중간에 고르게 퍼진 <strong>uniform distribution</strong>보다, 거의 가득 찬 블록과
+          거의 비어 있는 블록으로 뚜렷하게 양분되는 <strong>bimodal distribution</strong>을 유도하는 편이 훨씬 유리하다.</p>
+
+          <figure class="note-figure">
+            <img src="images/ftl_gc_03.png" alt="Uniform distribution과 GC에 유리한 bimodal distribution의 비교" loading="lazy">
+            <figcaption>[그림 3] Uniform distribution과 GC에 유리한 bimodal distribution의 비교</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="detail-divider"></div>
+
+      <section class="note-section anim" id="ftl02-s3">
+        <h2 class="note-h2"><span class="num">03</span>Data Clustering: Age Sort와 DAC</h2>
+        <div class="note-body">
+          <div class="rs-card">
+            <div class="rs-head"><span class="rs-name">Age Sort</span><span class="rs-full">hot / cold 2-region 분리</span></div>
+            <div class="rs-row"><span class="rs-k p">OBSERV.</span><span class="rs-v">
+              워크로드에는 locality가 있어, 자주 수정되는 <strong>hot data</strong>가 모인 블록은 invalid page가 빠르게 늘고,
+              거의 수정되지 않는 <strong>cold data</strong>는 오랫동안 valid로 남는다.</span></div>
+            <div class="rs-row"><span class="rs-k i">IDEA</span><span class="rs-v">
+              GC 시 데이터의 최근 수정 시점(<strong>age</strong>)을 기준으로, 최근에 갱신된 데이터는 hot region으로, 오래된 데이터는
+              cold region으로 분리 배치한다. hot block의 utilization이 자연스럽게 낮아져 bimodal 분포가 형성된다.</span></div>
+          </div>
+
+          <figure class="note-figure">
+            <img src="images/ftl_gc_04.png" alt="Age Sort를 통한 hot region과 cold region의 블록 분리 구조" loading="lazy">
+            <figcaption>[그림 4] Age Sort를 통한 hot region과 cold region의 블록 분리 구조</figcaption>
+          </figure>
+
+          <div class="rs-card">
+            <div class="rs-head"><span class="rs-name">DAC</span><span class="rs-full">Dynamic dAta Clustering</span></div>
+            <div class="rs-row"><span class="rs-k p">PROBLEM</span><span class="rs-v">hot / cold 두 영역만으로는 데이터 온도의 연속적인 변화를 표현하기 어렵다.</span></div>
+            <div class="rs-row"><span class="rs-k i">IDEA</span><span class="rs-v">
+              공간을 가장 차가운 <strong>Region 1</strong>부터 가장 뜨거운 <strong>Region N</strong>까지 여러 단계로 세분화하고,
+              GC 시점뿐 아니라 <strong>일반 update 시점에도</strong> 온도를 반영한다.
+              <br>· update된 데이터 → 한 단계 <strong>위(hotter)</strong> 영역으로 승격해 기록
+              <br>· GC victim에서 살아남은 valid data → 한 단계 <strong>아래(colder)</strong> 영역으로 이동</span></div>
+          </div>
+
+          <figure class="note-figure">
+            <img src="images/ftl_gc_05.png" alt="DAC의 다단계 논리 영역 분할과 상태 전이 다이어그램" loading="lazy">
+            <figcaption>[그림 5] DAC의 다단계 논리 영역 분할과 상태 전이 다이어그램</figcaption>
+          </figure>
+
+          <figure class="note-figure">
+            <img src="images/ftl_gc_06.png" alt="DAC에서 update에 따른 hot 방향 이동과 GC 생존에 따른 cold 방향 이동" loading="lazy">
+            <figcaption>[그림 6] DAC에서 update에 따른 hot 방향 이동과 GC 생존에 따른 cold 방향 이동</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="detail-divider"></div>
+
+      <section class="note-section anim" id="ftl02-s4">
+        <h2 class="note-h2"><span class="num">04</span>Victim Block Selection: Greedy와 Cost-Benefit</h2>
+        <div class="note-body">
+          <p>Victim 선택의 핵심 지표는 블록 안에서 valid data가 차지하는 비율인 <strong>utilization u</strong>이다.</p>
+
+          <div class="rs-card">
+            <div class="rs-head"><span class="rs-name">Greedy</span><span class="rs-full">min(u)</span></div>
+            <div class="rs-row"><span class="rs-k i">IDEA</span><span class="rs-v">당장 valid page가 가장 적은, 즉 u가 가장 낮은 블록을 고른다. 단순하고 uniform access에서는 준수하다.</span></div>
+            <div class="rs-row"><span class="rs-k l">LIMIT</span><span class="rs-v">
+              write locality가 높은 워크로드에서 급격히 나빠진다. 실험에서 uniform 패턴은 회수 블록의 최소 u가 약 <strong>0.5</strong>인 반면,
+              hot-and-cold 워크로드에 Age sort를 병행해도 약 <strong>0.6</strong>까지 높아져 불필요한 복사가 늘어난다.</span></div>
+          </div>
+
+          <figure class="note-figure">
+            <img src="images/ftl_gc_07.png" alt="Greedy policy에서 Uniform 및 Hot-and-Cold 워크로드의 segment utilization 분포" loading="lazy">
+            <figcaption>[그림 7] Greedy policy에서 Uniform 및 Hot-and-Cold 워크로드의 segment utilization 분포</figcaption>
+          </figure>
+
+          <h4 class="note-h4">왜 Greedy는 locality에 약한가</h4>
+          <p>Greedy는 같은 u라도 <strong>데이터 온도에 따라 미래의 u가 달라진다</strong>는 점을 보지 못한다.
+          1번 블록엔 hot data, 2번 블록엔 cold data가 있고 현재 u가 같다고 하자. 1번은 조금만 기다려도 남은 valid page가 곧 invalid가 되어
+          u가 더 떨어지지만, 2번은 시간이 지나도 그대로다. 따라서 <strong>cold인 2번을 먼저 회수하고 hot인 1번은 더 비워질 때까지 미루는 것</strong>이
+          전체 비용 면에서 유리하다.</p>
+
+          <figure class="note-figure">
+            <img src="images/ftl_gc_08.png" alt="동일 utilization 후보 블록 중 hot block과 cold block의 시간 경과에 따른 상태 변화" loading="lazy">
+            <figcaption>[그림 8] 동일 utilization의 hot block(1번)과 cold block(2번)의 시간 경과에 따른 상태 변화</figcaption>
+          </figure>
+
+          <div class="rs-card">
+            <div class="rs-head"><span class="rs-name">Cost-Benefit</span><span class="rs-full">u와 age를 함께 고려</span></div>
+            <div class="rs-row"><span class="rs-k i">IDEA</span><span class="rs-v">
+              정리 비용 u를, 확보되는 빈 공간 (1 − u)과 경과 시간 Age의 곱으로 나눈 값이 <strong>가장 작은</strong> 블록을 고른다.
+              Age는 블록 내 페이지가 마지막으로 수정된 이후의 시간이다.
+              <div class="note-formula">victim = argmin &nbsp; u / ( (1 − u) × Age )</div>
+              u가 같다면 오래된 cold block이 먼저 회수되고, hot block은 충분히 식거나 비워질 때까지 유예된다.</span></div>
+            <div class="rs-row"><span class="rs-k l">COST</span><span class="rs-v">
+              매번 수식을 계산하고 블록별 최신 수정 시각을 추적해야 하는 computation · 메타데이터 부담이 있다.
+              대신 locality가 강한 워크로드에서 u ≈ <strong>0.1~0.2</strong>와 ≈ <strong>0.8</strong>로 뚜렷이 갈리는 이상적인 bimodal 분포를 만든다.</span></div>
+          </div>
+
+          <figure class="note-figure">
+            <img src="images/ftl_gc_09.png" alt="Hot-and-Cold 워크로드에서 Cost-Benefit policy와 Greedy policy의 utilization 분포 비교" loading="lazy">
+            <figcaption>[그림 9] Hot-and-Cold 워크로드에서 Cost-Benefit과 Greedy의 utilization 분포 비교</figcaption>
+          </figure>
+
+          <div class="note-table-wrap">
+            <table class="note-table">
+              <thead><tr><th>정책</th><th>선택 기준</th><th>장점</th><th>한계</th></tr></thead>
+              <tbody>
+                <tr><th>Greedy</th><td>min u</td><td>단순, uniform access에 적합</td><td>locality 워크로드에서 복사량 증가</td></tr>
+                <tr><th>Cost-Benefit</th><td>min u / ((1−u)·Age)</td><td>bimodal 분포 형성, locality에 강함</td><td>계산 · 메타데이터 오버헤드</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <div class="note-refs anim">
+        <div class="note-refs-label">References</div>
+        <p>본문과 그림 1~9는 서울대학교 컴퓨터공학부 Flash memory and Advanced Storage Technology group, Jeong Su Park의 강의 자료
+        <em>Garbage collection and Wear-leveling on Flash Memory</em>를 기반으로 정리했다.</p>
+        <ol>
+          <li>M. Rosenblum and J. K. Ousterhout, "The design and implementation of a log-structured file system," <em>ACM TOCS</em>, vol. 10, pp. 26–52, 1992.</li>
+          <li>M.-L. Chiang, P. Lee, and R. Chang, "Using data clustering to improve cleaning performance for flash memory," <em>Software: Practice and Experience</em>, vol. 29, pp. 267–290, 1999.</li>
+          <li>E. Gal and S. Toledo, "Algorithms and data structures for flash memories," <em>ACM Computing Surveys</em>, vol. 37, pp. 138–163, 2005.</li>
+        </ol>
+      </div>
+
+      <div class="series-nav anim">
+        <div class="series-nav-item" onclick="showPage('page-ftl-01')">
+          <div class="series-nav-k">← PREV · 01</div>
+          <div class="series-nav-t">FTL Overview</div>
+        </div>
+        <div class="series-nav-item next" onclick="showPage('page-ftl-03')">
+          <div class="series-nav-k">NEXT · 03 →</div>
+          <div class="series-nav-t">Wear-Leveling</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-ftl-03" class="page">
+  <div class="detail-page">
+    <div class="detail-inner">
+      <div class="detail-badges anim">
+        <span class="paper-badge badge-systor">FTL Series · 03</span>
+        <span class="paper-badge badge-kcc">Study Note</span>
+      </div>
+      <h1 class="detail-title anim">Wear-Leveling:<br>Implicit과 Explicit 기법</h1>
+      <div class="detail-meta anim">
+        P/E Cycle &nbsp;·&nbsp; Round-Robin · CICL · CAT &nbsp;·&nbsp; Hot-Cold Swapping &nbsp;·&nbsp; Dual-Pool
+      </div>
+
+      <div class="note-toc anim">
+        <div class="note-toc-label">On this page</div>
+        <ol>
+          <li><a onclick="scrollToId('ftl03-s1')"><span>01</span>Wear-Leveling의 목적과 두 가지 접근</a></li>
+          <li><a onclick="scrollToId('ftl03-s2')"><span>02</span>Implicit Method: Round-Robin, Turn-based, CICL, CAT</a></li>
+          <li><a onclick="scrollToId('ftl03-s3')"><span>03</span>Explicit Method: Hot-Cold Swapping과 Dual-Pool</a></li>
+        </ol>
+      </div>
+
+      <div class="detail-divider"></div>
+
+      <section class="note-section anim" id="ftl03-s1">
+        <h2 class="note-h2"><span class="num">01</span>Wear-Leveling의 목적과 두 가지 접근</h2>
+        <div class="note-body">
+          <p>NAND의 각 물리 블록은 지우고 쓸 수 있는 횟수인 <strong>P/E cycle</strong>에 한계가 있고, erase는 항상 블록 단위로 일어난다.
+          특정 블록에만 erase가 몰리면 그 블록들의 수명이 먼저 끝나 장치 전체의 신뢰성과 수명이 급격히 줄어든다.
+          <strong>Wear-Leveling</strong>은 erase를 전체 블록에 고르게 분산시키는 기술이다.</p>
+
+          <figure class="note-figure">
+            <img src="images/ftl_wl_01.png" alt="물리 블록 전반에 erase count를 균등하게 분산시키는 Wear-Leveling의 목표" loading="lazy">
+            <figcaption>[그림 1] 물리 블록 전반에 erase count를 균등하게 분산시키는 Wear-Leveling의 목표</figcaption>
+          </figure>
+
+          <div class="note-cards">
+            <div class="note-card">
+              <div class="note-card-k">IMPLICIT</div>
+              <div class="note-card-t">GC 안에 마모도를 녹인다</div>
+              <div class="note-card-d">erase는 결국 GC에서 발생하므로, victim 선택 정책에 erase count를 함께 반영한다.</div>
+            </div>
+            <div class="note-card">
+              <div class="note-card-k">EXPLICIT · PROACTIVE</div>
+              <div class="note-card-t">격차가 커지면 따로 개입한다</div>
+              <div class="note-card-d">GC는 그대로 두고, Δe = e<sub>max</sub> − e<sub>min</sub>이 threshold를 넘으면 별도로 데이터를 재배치한다.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="detail-divider"></div>
+
+      <section class="note-section anim" id="ftl03-s2">
+        <h2 class="note-h2"><span class="num">02</span>Implicit Method: Round-Robin, Turn-based, CICL, CAT</h2>
+        <div class="note-body">
+          <div class="evo">
+            <div class="evo-step">
+              <div class="evo-name">Round-Robin</div>
+              <div class="evo-fix">가장 단순한 형태</div>
+              <div class="rs-row"><span class="rs-k i">IDEA</span><span class="rs-v">물리 블록 번호 순서대로 돌아가며 victim을 고른다. 구현이 극히 간단하고 erase count가 완벽히 균등해진다.</span></div>
+              <div class="rs-row"><span class="rs-k l">LIMIT</span><span class="rs-v">utilization을 전혀 보지 않아, valid page가 가득 찬 블록까지 복사해야 해 GC 효율이 크게 떨어진다.</span></div>
+            </div>
+            <div class="evo-step">
+              <div class="evo-name">Turn-based</div>
+              <div class="evo-fix">fixes → GC 효율 저하</div>
+              <div class="rs-row"><span class="rs-k i">IDEA</span><span class="rs-v">평소에는 Greedy로 효율을 확보하고, GC가 <strong>N회</strong>(예: 100회) 호출될 때마다 한 번씩 erase count가 가장 적은 블록을 victim으로 고른다.</span></div>
+              <div class="rs-row"><span class="rs-k l">LIMIT</span><span class="rs-v">워크로드에 맞는 최적 N을 정하기 어렵고, 충분한 평준화를 일관되게 보장하기 힘들다.</span></div>
+            </div>
+            <div class="evo-step">
+              <div class="evo-name">CICL</div>
+              <div class="evo-fix">fixes → 고정 주기의 경직성</div>
+              <div class="rs-row"><span class="rs-k i">IDEA</span><span class="rs-v">
+                utilization u와 erase count e를 하나의 지표로 결합해, 값이 가장 작은 블록을 victim으로 고른다.
+                <div class="note-formula">CICL = (1 − b) · u + b · e / (e<sub>max</sub> + 1) &nbsp;&nbsp;<span class="c">// 0 ≤ b ≤ 1</span></div>
+                가중치 b는 마모 격차 Δe에 비례해 <strong>sigmoid</strong> 형태로 정해진다. Δe가 작으면 b ≈ 0이라 Greedy처럼 동작하고,
+                Δe가 커지면 b ≈ 1이 되어 erase count가 적은 블록을 우선한다.</span></div>
+              <div class="rs-row"><span class="rs-k l">LIMIT</span><span class="rs-v">전체 블록을 스캔하며 지표를 계산해야 해 오버헤드가 크다. 대신 Greedy · Cost-Benefit보다 낮은 누적 cleaning cost와 균일한 마모를 동시에 달성한다.</span></div>
+            </div>
+            <div class="evo-step">
+              <div class="evo-name">CAT — Cost-Age-Time</div>
+              <div class="evo-fix">fixes → CICL의 복잡한 가중치 조절</div>
+              <div class="rs-row"><span class="rs-k i">IDEA</span><span class="rs-v">
+                Cost-Benefit 값에 블록의 누적 erase count <strong>EC</strong>를 그대로 곱한다.
+                <div class="note-formula">victim = argmin &nbsp; u / ( (1 − u) × Age ) × EC</div>
+                valid 비율 · 데이터 age · 지금까지 지워진 횟수를 한 번에 고려한다.</span></div>
+              <div class="rs-row"><span class="rs-k l">LIMIT</span><span class="rs-v">연산 · 메타데이터 오버헤드는 남지만, locality가 강한 워크로드에서 우수하고 특히 <strong>DAC와 결합</strong>하면 cleaning cost를 크게 낮추면서 높은 utilization에서도 마모 불균형을 안정적으로 억제한다.</span></div>
+            </div>
+          </div>
+
+          <figure class="note-figure">
+            <img src="images/ftl_wl_02.png" alt="CICL policy의 평가 수식과 Δe에 따른 가중치 b의 변화 원리" loading="lazy">
+            <figcaption>[그림 2] CICL policy의 평가 수식과 Δe에 따른 가중치 b의 변화 원리</figcaption>
+          </figure>
+
+          <figure class="note-figure">
+            <img src="images/ftl_wl_03.png" alt="CICL policy의 누적 cleaning cost 및 leveling degree 시뮬레이션 결과" loading="lazy">
+            <figcaption>[그림 3] CICL policy의 누적 cleaning cost 및 leveling degree 시뮬레이션 결과</figcaption>
+          </figure>
+
+          <figure class="note-figure">
+            <img src="images/ftl_wl_04.png" alt="CAT policy와 DAC 결합 여부에 따른 cleaning cost 및 마모 불균형도 비교" loading="lazy">
+            <figcaption>[그림 4] CAT policy와 DAC 결합 여부에 따른 cleaning cost 및 마모 불균형도 비교</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="detail-divider"></div>
+
+      <section class="note-section anim" id="ftl03-s3">
+        <h2 class="note-h2"><span class="num">03</span>Explicit Method: Hot-Cold Swapping과 Dual-Pool</h2>
+        <div class="note-body">
+          <div class="rs-card">
+            <div class="rs-head"><span class="rs-name">Hot-Cold Swapping</span></div>
+            <div class="rs-row"><span class="rs-k p">ASSUME</span><span class="rs-v">erase count가 가장 높은 <strong>oldest block</strong>에는 hot data가, 가장 낮은 <strong>youngest block</strong>에는 cold data가 있을 것이다.</span></div>
+            <div class="rs-row"><span class="rs-k i">IDEA</span><span class="rs-v">두 블록의 ΔEC가 임계값 TH를 넘으면 데이터를 맞바꾼다. 많이 닳은 블록은 cold data를 담고 쉬게 하고, 덜 닳은 블록이 hot data를 맡아 erase를 대신 감당한다.</span></div>
+            <div class="rs-row"><span class="rs-k l">LIMIT</span><span class="rs-v">데이터 온도는 시간에 따라 바뀌어 예측이 틀릴 수 있고, 교환 자체에서도 추가 erase가 발생해 마모가 늘 수 있다.</span></div>
+          </div>
+
+          <figure class="note-figure">
+            <img src="images/ftl_wl_05.png" alt="Hot-Cold Swapping의 데이터 교환 및 블록별 erase count 평준화 효과" loading="lazy">
+            <figcaption>[그림 5] Hot-Cold Swapping의 데이터 교환 및 블록별 erase count 평준화 효과</figcaption>
+          </figure>
+
+          <h4 class="note-h4">Dual-Pool Algorithm</h4>
+          <p>Hot-Cold Swapping의 예측 오류와 불필요한 교환 비용을 체계적으로 해결한 기법이다. 전체 블록을 <strong>Hot pool</strong>과
+          <strong>Cold pool</strong>로 나누어 관리하며, 실제 데이터 이주와 풀 소속 재조정을 분리해 세 가지 연산으로 동작한다.</p>
+
+          <div class="note-table-wrap">
+            <table class="note-table">
+              <thead><tr><th>연산</th><th>발동 조건</th><th>동작</th><th>데이터 복사</th></tr></thead>
+              <tbody>
+                <tr><th>Dirty Swap</th><td>Hot pool의 max EC 블록 A와 Cold pool의 min EC 블록 B: EC 차이 &gt; TH</td><td>B의 cold data를 A로, A의 hot data를 B로 옮기고 소속 풀을 맞바꾼다 (A → Cold, B → Hot)</td><td class="hl">있음</td></tr>
+                <tr><th>Hot Pool Resize</th><td>Hot pool 내 max EC 블록 C와 min EC 블록 D: EC 차이 &gt; 2 × TH</td><td>오래 안 지워진 D는 사실상 cold로 보고 Cold pool로 옮긴다</td><td class="hl">없음</td></tr>
+                <tr><th>Cold Pool Resize</th><td>Cold pool의 max EEC 블록 E와 Hot pool의 min EEC 블록 F: EEC 차이 &gt; TH</td><td>빠르게 지워지는 E는 실제 hot으로 보고 Hot pool로 옮긴다</td><td class="hl">없음</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <figure class="note-figure">
+            <img src="images/ftl_wl_06.png" alt="Dual-Pool algorithm의 Dirty Swap과 cold data migration 동작 과정" loading="lazy">
+            <figcaption>[그림 6] Dual-Pool algorithm의 Dirty Swap과 cold data migration 동작 과정</figcaption>
+          </figure>
+
+          <p><strong>Hot Pool Resize</strong>로 Cold pool에 들어간 D는 이후 Dirty Swap 후보가 되어 젊은 블록으로서 다시 제 역할을 한다.</p>
+
+          <figure class="note-figure">
+            <img src="images/ftl_wl_07.png" alt="Dual-Pool algorithm의 Hot Pool Resize를 통한 오예측 hot block 교정" loading="lazy">
+            <figcaption>[그림 7] Hot Pool Resize를 통한 오예측 hot block 교정</figcaption>
+          </figure>
+
+          <div class="note-callout">
+            <div class="note-callout-label">왜 Cold Pool Resize는 EEC를 쓰는가</div>
+            Cold pool에는 이미 총 EC가 높은 늙은 블록이 들어와 있는 경우가 많아, 단순 EC로는 "지금 hot한지"를 알 수 없다.
+            그래서 <strong>마지막 Dirty Swap 이후 지워진 횟수</strong>인 <strong>EEC(Effective Erase Count)</strong>를 기준으로 삼는다.
+          </div>
+
+          <figure class="note-figure">
+            <img src="images/ftl_wl_08.png" alt="Dual-Pool algorithm의 Cold Pool Resize를 통한 오예측 cold block 교정" loading="lazy">
+            <figcaption>[그림 8] Cold Pool Resize를 통한 오예측 cold block 교정</figcaption>
+          </figure>
+
+          <p>실제 이주와 메타데이터 기반 재분류를 결합한 결과, Dual-Pool은 TH = 4와 TH = 8 모두에서 다른 기법보다 erase count를
+          훨씬 평탄하게 유지하면서 <strong>평균 erase count 자체도 가장 낮게</strong> 억제한다.</p>
+
+          <figure class="note-figure">
+            <img src="images/ftl_wl_09.png" alt="다양한 Wear-Leveling 기법과 Dual-Pool의 전체 블록 erasure cycle 분포 비교" loading="lazy" style="max-width:520px;margin:0 auto;">
+            <figcaption>[그림 9] 다양한 Wear-Leveling 기법과 Dual-Pool의 전체 블록 erasure cycle 분포 비교</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="note-refs anim">
+        <div class="note-refs-label">References</div>
+        <p>본문과 그림 1~9는 서울대학교 컴퓨터공학부 Flash memory and Advanced Storage Technology group, Jeong Su Park의 강의 자료
+        <em>Garbage collection and Wear-leveling on Flash Memory</em>를 기반으로 정리했다.</p>
+        <ol>
+          <li>H.-J. Kim and S. Lee, "A New Flash Memory Management for Flash Storage System," <em>COMPSAC</em>, 1999.</li>
+          <li>E. Gal and S. Toledo, "Algorithms and data structures for flash memories," <em>ACM Computing Surveys</em>, vol. 37, pp. 138–163, 2005.</li>
+          <li>L.-P. Chang, "On efficient wear leveling for large-scale flash-memory storage systems," <em>ACM SAC</em>, 2007.</li>
+          <li>Y. Chang, J. Hsieh, and T. Kuo, "Improving Flash Wear-Leveling by Proactively Moving Static Data," <em>IEEE Transactions on Computers</em>, 2009.</li>
+        </ol>
+      </div>
+
+      <div class="series-nav anim">
+        <div class="series-nav-item" onclick="showPage('page-ftl-02')">
+          <div class="series-nav-k">← PREV · 02</div>
+          <div class="series-nav-t">Garbage Collection</div>
+        </div>
+        <div class="series-nav-item next" onclick="showPage('page-ftl-04')">
+          <div class="series-nav-k">NEXT · 04 →</div>
+          <div class="series-nav-t">Vanilla FTL</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-ftl-04" class="page">
+  <div class="detail-page">
+    <div class="detail-inner">
+      <div class="detail-badges anim">
+        <span class="paper-badge badge-systor">FTL Series · 04</span>
+        <span class="paper-badge badge-kcc">Study Note</span>
+      </div>
+      <h1 class="detail-title anim">Vanilla FTL:<br>Block-level FTL의 구조와 동작</h1>
+      <div class="detail-meta anim">
+        Block Mapping &nbsp;·&nbsp; Map Block &nbsp;·&nbsp; Write Buffer &nbsp;·&nbsp; Checkpoint &nbsp;·&nbsp; ftl_open
+      </div>
+
+      <div class="note-toc anim">
+        <div class="note-toc-label">On this page</div>
+        <ol>
+          <li><a onclick="scrollToId('ftl04-s1')"><span>01</span>Vanilla FTL의 개요와 하드웨어 스펙</a></li>
+          <li><a onclick="scrollToId('ftl04-s2')"><span>02</span>Block-level Mapping 구조와 Map Block 커버리지</a></li>
+          <li><a onclick="scrollToId('ftl04-s3')"><span>03</span>Read · Write 절차와 Write Buffer Block</a></li>
+          <li><a onclick="scrollToId('ftl04-s4')"><span>04</span>Checkpoint, Permanent Data, Open Process</a></li>
+        </ol>
+      </div>
+
+      <div class="detail-divider"></div>
+
+      <section class="note-section anim" id="ftl04-s1">
+        <h2 class="note-h2"><span class="num">01</span>Vanilla FTL의 개요와 하드웨어 스펙</h2>
+        <div class="note-body">
+          <p><strong>Vanilla FTL</strong>은 host의 file system · Request Queue와 하단의 flash controller driver 사이에 위치해,
+          NAND를 host 입장에서 <strong>512B sector가 일렬로 늘어선 일반 disk</strong>처럼 보이게 만드는 가장 기초적인 block-based FTL이다.
+          핵심 원리에 집중하기 위해 runtime bad block 복구나 wear-leveling 같은 부가 기능은 빼고,
+          <strong>Identify drive · Read sectors · Write sectors</strong> 세 가지 필수 기능만 구현한다.</p>
+
+          <figure class="note-figure">
+            <img src="images/ftl_vanilla_01.png" alt="Host와 device 계층 구조에서 FTL 및 flash controller의 위치" loading="lazy" style="max-width:420px;margin:0 auto;">
+            <figcaption>[그림 1] Host와 device 계층 구조에서 FTL 및 flash controller의 위치</figcaption>
+          </figure>
+
+          <div class="note-table-wrap">
+            <table class="note-table">
+              <thead><tr><th>단위</th><th>크기</th><th>구성</th></tr></thead>
+              <tbody>
+                <tr><th>Sector</th><td class="hl">512 B</td><td>host가 보는 최소 단위</td></tr>
+                <tr><th>Page</th><td class="hl">4 KB</td><td>8 sectors</td></tr>
+                <tr><th>Block</th><td class="hl">512 KB</td><td>128 pages = 1,024 sectors</td></tr>
+                <tr><th>Chip</th><td class="hl">2 GB</td><td>4,096 physical blocks</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <div class="detail-divider"></div>
+
+      <section class="note-section anim" id="ftl04-s2">
+        <h2 class="note-h2"><span class="num">02</span>Block-level Mapping 구조와 Map Block 커버리지</h2>
+        <div class="note-body">
+          <p>Vanilla FTL은 연속된 <strong>1,024개 sector</strong>를 블록 크기(512 KB)와 같게 묶어 하나의 logical block(<strong>LBN</strong>)으로 관리한다.
+          주소 공간은 두 영역으로 나뉜다.</p>
+
+          <div class="note-cards">
+            <div class="note-card">
+              <div class="note-card-k">VISIBLE</div>
+              <div class="note-card-t">Logical data blocks 0 ~ L−1</div>
+              <div class="note-card-d">host와 사용자에게 공개되어 실제 파일 데이터를 저장한다.</div>
+            </div>
+            <div class="note-card">
+              <div class="note-card-k">INVISIBLE</div>
+              <div class="note-card-t">Map blocks · Write buffer blocks 등</div>
+              <div class="note-card-d">host가 건드리지 못하도록 숨겨진, FTL 내부 관리용 영역.</div>
+            </div>
+          </div>
+
+          <p>host가 logical block에 접근하면 FTL은 숨겨진 영역의 block mapping table, 즉 <strong>map block</strong>을 참조해
+          그 블록이 실제 어느 physical block에 있는지 변환한다.</p>
+
+          <figure class="note-figure">
+            <img src="images/ftl_vanilla_02.png" alt="1024개 sector를 하나의 logical block으로 묶는 block-level mapping 구조" loading="lazy">
+            <figcaption>[그림 2] 1,024개 sector를 하나의 logical block으로 묶는 block-level mapping 구조</figcaption>
+          </figure>
+
+          <figure class="note-figure">
+            <img src="images/ftl_vanilla_03.png" alt="Visible data blocks, invisible block mapping table 및 physical blocks 간 매핑 구조" loading="lazy">
+            <figcaption>[그림 3] Visible data blocks, invisible block mapping table, physical blocks 간 매핑 구조</figcaption>
+          </figure>
+
+          <div class="note-callout">
+            <div class="note-callout-label">Map Block 하나는 얼마를 커버하는가</div>
+            map entry 하나 = 물리 블록 주소 1개 = 4 B unsigned integer
+            <div class="note-formula">
+              map page (4 KB) &nbsp;= 1K entries × 512 KB &nbsp;= <strong>512 MB</strong><br>
+              map block (128 pages) = 512 MB × 128 &nbsp;&nbsp;&nbsp;= <strong>64 GB</strong>
+            </div>
+            map block <strong>단 하나</strong>로 64 GB의 주소 변환 정보를 담을 수 있고, 용량이 이를 넘으면 그만큼 map block을 추가로 할당하면 된다.
+          </div>
+
+          <figure class="note-figure">
+            <img src="images/ftl_vanilla_04.png" alt="Map entry 4B, map page 512MB, map block 64GB의 스토리지 커버리지 계산" loading="lazy">
+            <figcaption>[그림 4] Map entry 4 B, map page 512 MB, map block 64 GB의 커버리지 계산</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="detail-divider"></div>
+
+      <section class="note-section anim" id="ftl04-s3">
+        <h2 class="note-h2"><span class="num">03</span>Read · Write 절차와 Write Buffer Block</h2>
+        <div class="note-body">
+          <h4 class="note-h4" style="margin-top:0;">Read</h4>
+          <p>시작 sector 번호와 개수로 <strong>LBN과 블록 내 offset</strong>을 계산하고, mapping table을 따라 해당 physical block의 page를 읽는다.
+          두 logical block 경계에 걸친 요청이면 각 블록에 대응하는 physical block을 순서대로 읽는다.</p>
+
+          <h4 class="note-h4">Write — 왜 복잡한가</h4>
+          <p>NAND는 overwrite가 불가능하고, block-level mapping에서는 <strong>블록 내부의 page 순서가 logical · physical에서 같아야</strong> 한다.
+          그래서 sector 몇 개만 바꿔도 블록 전체를 빈 블록에 다시 구성해야 한다. 이를 위해 write 전용으로 미리 예약해 둔
+          <strong>write buffer block</strong>을 사용한다.</p>
+
+          <figure class="note-figure">
+            <img src="images/ftl_vanilla_05.png" alt="Write 처리를 위해 사전에 예약된 write buffer blocks의 배치" loading="lazy">
+            <figcaption>[그림 5] Write 처리를 위해 미리 예약된 write buffer blocks의 배치</figcaption>
+          </figure>
+
+          <div class="note-table-wrap">
+            <table class="note-table">
+              <thead><tr><th>단계</th><th>대상</th><th>동작</th></tr></thead>
+              <tbody>
+                <tr><th>1</th><td rowspan="4">Data</td><td>data용 write buffer block을 erase</td></tr>
+                <tr><th>2</th><td>기존 data block에서 수정 대상 <strong>앞쪽</strong> page들을 복사</td></tr>
+                <tr><th>3</th><td>host가 요청한 <strong>새 data page</strong>를 기록</td></tr>
+                <tr><th>4</th><td>대상 <strong>뒤쪽</strong> 나머지 page들을 복사 → 새 data block 완성, 메모리상 매핑 갱신</td></tr>
+                <tr><th>5</th><td rowspan="4">Map</td><td>map용 write buffer block을 erase</td></tr>
+                <tr><th>6</th><td>앞쪽 기존 map page 복사</td></tr>
+                <tr><th>7</th><td>수정된 map page를 read-modify-write</td></tr>
+                <tr><th>8</th><td>뒤쪽 기존 map page 복사</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>mapping table 자체도 NAND의 map block에 있어 in-place update가 안 되므로 5~8단계에서 같은 절차를 한 번 더 밟는다.
+          모두 끝나면 <strong>옛 data block과 옛 map block이 새 write buffer block</strong>이 되고, 방금 기록한 버퍼 블록들이 정식 data · map block 역할을 넘겨받는다.</p>
+
+          <figure class="note-figure">
+            <img src="images/ftl_vanilla_06.png" alt="Write Procedure 1~4단계" loading="lazy">
+            <figcaption>[그림 6] Write 1~4단계: write buffer block에 기존 앞 · 뒤 page와 새 데이터를 구성</figcaption>
+          </figure>
+
+          <figure class="note-figure">
+            <img src="images/ftl_vanilla_07.png" alt="Write Procedure 5~8단계 완료 후 map block 및 write buffer block의 역할 교체" loading="lazy">
+            <figcaption>[그림 7] Write 5~8단계 완료 후 map block과 write buffer block의 역할 교체</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="detail-divider"></div>
+
+      <section class="note-section anim" id="ftl04-s4">
+        <h2 class="note-h2"><span class="num">04</span>Checkpoint, Permanent Data, Open Process</h2>
+        <div class="note-body">
+          <h4 class="note-h4" style="margin-top:0;">Checkpoint</h4>
+          <p>write가 끝날 때마다 map block과 다음 write buffer block의 물리 주소가 바뀐다. 이 정보는 처음엔 내부 메모리에만 있으므로,
+          전원이 꺼져도 보존하기 위해 <strong>checkpoint</strong>를 둔다.</p>
+          <ol class="note-steps">
+            <li>write 직후 <strong>timestamp를 1 증가</strong>시킨다.</li>
+            <li>갱신된 map block 주소와 write buffer block 주소를 checkpoint blocks에 <strong>round-robin으로 한 page씩</strong> 기록한다.</li>
+            <li>현재 블록이 가득 차 다음 checkpoint block으로 넘어갈 때만 그 블록을 <strong>먼저 erase</strong>하고 첫 page부터 이어 쓴다.</li>
+          </ol>
+          <div class="note-callout">
+            <div class="note-callout-label">Atomicity</div>
+            checkpoint가 기록되기 전에 전원이 끊기면, 재부팅 시 직전에 확정된 checkpoint를 불러온다.
+            즉 write가 <strong>아예 일어나지 않은 상태</strong>로 복구되므로 연산의 atomicity가 보장된다.
+          </div>
+
+          <figure class="note-figure">
+            <img src="images/ftl_vanilla_08.png" alt="Checkpoint blocks의 round-robin 기록 방식과 새 블록 진입 시 선삭제 절차" loading="lazy">
+            <figcaption>[그림 8] Checkpoint blocks의 round-robin 기록 방식과 새 블록 진입 시 선삭제 절차</figcaption>
+          </figure>
+
+          <h4 class="note-h4">Block Arrangement와 Permanent Data</h4>
+          <p>부팅 시 모든 블록을 꼬리를 물고 찾아가기 위해 엄격한 계층 구조를 따른다. unmapped area의 <strong>physical block 0번</strong>에는
+          <strong>system block</strong>이 고정되어 있고, 여기에는 chip 개수 · 칩당 블록 수, checkpoint block 개수와 주소, logical address space 정보처럼
+          <code>ftl_initialize</code> 때 한 번 기록된 뒤 바뀌지 않는 <strong>permanent data</strong>가 저장된다.</p>
+          <div class="note-formula">System block (S) → CP blocks → { Map blocks, Write buffer blocks } → Data blocks</div>
+
+          <figure class="note-figure">
+            <img src="images/ftl_vanilla_09.png" alt="Unmapped area와 mapped area로 구성된 Vanilla FTL 전체 block arrangement 계층도" loading="lazy">
+            <figcaption>[그림 9] Unmapped area와 mapped area로 구성된 block arrangement 계층도</figcaption>
+          </figure>
+
+          <h4 class="note-h4">Open Process (<code>ftl_open</code>)</h4>
+          <p>전원이 들어오면 비어 있는 메모리에서 세 단계로 매핑 구조를 복구한다.</p>
+          <ol class="note-steps">
+            <li>고정 위치인 block 0의 <strong>system block S</strong>를 읽어 checkpoint blocks <strong>CP0 · CP1</strong>의 주소를 파악한다.</li>
+            <li>checkpoint page들의 <strong>timestamp를 비교</strong>해 최신 checkpoint를 찾고, map blocks <strong>M0 · M1</strong>과 write buffer blocks <strong>W0 · W1</strong>의 위치를 복원한다.</li>
+            <li>map block의 page를 읽어 각 logical block에 대응하는 data blocks(<strong>D0, D1, D3, D4 …</strong>)의 위치를 파악하고 I/O 준비를 마친다.</li>
+          </ol>
+
+          <figure class="note-figure">
+            <img src="images/ftl_vanilla_10.png" alt="Open Process 1단계" loading="lazy">
+            <figcaption>[그림 10] Open 1단계: system block S를 읽어 checkpoint block 위치 파악</figcaption>
+          </figure>
+          <figure class="note-figure">
+            <img src="images/ftl_vanilla_11.png" alt="Open Process 2단계" loading="lazy">
+            <figcaption>[그림 11] Open 2단계: timestamp 비교로 map · write buffer block 복구</figcaption>
+          </figure>
+          <figure class="note-figure">
+            <img src="images/ftl_vanilla_12.png" alt="Open Process 3단계" loading="lazy">
+            <figcaption>[그림 12] Open 3단계: map block을 읽어 전체 data block 매핑 복원</figcaption>
+          </figure>
+
+          <p>이 구조는 checkpoint 읽기 · 쓰기 구현, 순차 · 랜덤 워크로드에서의 block-level mapping 쓰기 증폭 분석,
+          그리고 fault injection 환경에서 bad block 관리 계층인 <strong>BMS</strong>가 왜 필요한지로 이어진다.</p>
+        </div>
+      </section>
+
+      <div class="note-refs anim">
+        <div class="note-refs-label">References</div>
+        <p>본문과 그림 1~12는 서울대학교 컴퓨터공학부 Memory &amp; Storage Architecture Lab, Jin Hyuk Yoon · Kijun Kim의 강의 자료
+        <em>Vanilla FTL</em>을 기반으로 정리했다.</p>
+      </div>
+
+      <div class="series-nav anim">
+        <div class="series-nav-item" onclick="showPage('page-ftl-03')">
+          <div class="series-nav-k">← PREV · 03</div>
+          <div class="series-nav-t">Wear-Leveling</div>
+        </div>
+        <div class="series-nav-item next" onclick="showPage('page-ftl-05')">
+          <div class="series-nav-k">NEXT · 05 →</div>
+          <div class="series-nav-t">Bad Block Management</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-ftl-05" class="page">
+  <div class="detail-page">
+    <div class="detail-inner">
+      <div class="detail-badges anim">
+        <span class="paper-badge badge-systor">FTL Series · 05</span>
+        <span class="paper-badge badge-kcc">Study Note</span>
+      </div>
+      <h1 class="detail-title anim">Bad Block Management:<br>X-BMS의 흐름</h1>
+      <div class="detail-meta anim">
+        BMS &nbsp;·&nbsp; Default Mapping · Remapping &nbsp;·&nbsp; Don't care Block &nbsp;·&nbsp; Runtime Bad Block
+      </div>
+
+      <div class="note-toc anim">
+        <div class="note-toc-label">On this page</div>
+        <ol>
+          <li><a onclick="scrollToId('ftl05-s1')"><span>01</span>Default Mapping과 Remapping</a></li>
+          <li><a onclick="scrollToId('ftl05-s2')"><span>02</span>System Installation</a></li>
+          <li><a onclick="scrollToId('ftl05-s3')"><span>03</span>Runtime Bad Block Handling</a></li>
+        </ol>
+      </div>
+
+      <div class="detail-divider"></div>
+
+      <section class="note-section anim" id="ftl05-s1">
+        <h2 class="note-h2"><span class="num">01</span>Default Mapping과 Remapping</h2>
+        <div class="note-body">
+          <p><strong>BMS(Bad Block Management System)</strong>는 NAND에서 발생하는 bad block을 관리하는 FTL의 기능이다.
+          여기서는 세부 알고리즘보다 BMS가 <strong>어떤 흐름으로 수행되는지</strong>를 <strong>X-BMS</strong>를 예로 살펴본다.</p>
+
+          <div class="note-cards">
+            <div class="note-card">
+              <div class="note-card-k">DEFAULT MAPPING</div>
+              <div class="note-card-t">host에게 보이는 physical block</div>
+              <div class="note-card-d">간단한 수식으로 계산되므로 별도의 자료구조로 유지하지 않는다.</div>
+            </div>
+            <div class="note-card">
+              <div class="note-card-k">REMAPPING</div>
+              <div class="note-card-t">bad block → 여유 block 교체</div>
+              <div class="note-card-d">default 영역에 bad block이 있으면 여유 block으로 바꾸고, 그 교체 정보를 계속 유지한다. 이 여유 block을 <strong>Don't care block</strong>이라 한다.</div>
+            </div>
+          </div>
+
+          <div class="note-callout">
+            <div class="note-callout-label">X-BMS가 유지하는 4가지 정보</div>
+            ① Remapping 정보 &nbsp;② Don't care block 정보 &nbsp;③ System information의 저장 위치 &nbsp;④ Bad block 정보<br>
+            <span style="color:var(--text3);">※ System information = X-BMS 자신의 자료구조</span>
+          </div>
+
+          <figure class="note-figure">
+            <img src="images/ftl_bms_01.png" alt="X-BMS의 default mapping, remapping과 system information" loading="lazy">
+            <figcaption>[그림 1] X-BMS의 default mapping, remapping과 system information</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="detail-divider"></div>
+
+      <section class="note-section anim" id="ftl05-s2">
+        <h2 class="note-h2"><span class="num">02</span>System Installation</h2>
+        <div class="note-body">
+          <p>X-BMS의 operation은 <strong>system installation</strong>과 <strong>runtime bad block handling</strong> 두 가지다.</p>
+
+          <figure class="note-figure">
+            <img src="images/ftl_bms_02.png" alt="X-BMS의 두 가지 operation" loading="lazy">
+            <figcaption>[그림 2] X-BMS의 두 가지 operation</figcaption>
+          </figure>
+
+          <p>System installation은 FTL을 처음 쓸 때, flash manager가 BMS를 올려 사용 가능한 상태로 만드는 과정이다.</p>
+          <ol class="note-steps">
+            <li>Default mapping 영역과 Don't care block을 인식한다.</li>
+            <li>Don't care block 중 bad block을 찾아 제외한다.</li>
+            <li>Default mapping 영역에서도 bad block을 찾아 제외하고, 해당 매핑을 Don't care block 중 하나로 바꾸는 <strong>remapping</strong>을 수행한다.</li>
+            <li>결과를 <strong>system information</strong>에 기록한다.</li>
+          </ol>
+        </div>
+      </section>
+
+      <div class="detail-divider"></div>
+
+      <section class="note-section anim" id="ftl05-s3">
+        <h2 class="note-h2"><span class="num">03</span>Runtime Bad Block Handling</h2>
+        <div class="note-body">
+          <p>동작 중 새로 생긴 bad block을 처리하는 과정이다. bad block이 발생할 수 있는 경우는 세 가지다.</p>
+
+          <div class="note-cards">
+            <div class="note-card">
+              <div class="note-card-k">CASE 1</div>
+              <div class="note-card-t">FTL request 처리 중</div>
+              <div class="note-card-d">일반 read / program / erase를 수행하다가 bad block이 발생한다.</div>
+            </div>
+            <div class="note-card">
+              <div class="note-card-k">CASE 2</div>
+              <div class="note-card-t">교체 중</div>
+              <div class="note-card-d">bad block을 Don't care block으로 교체하는데, 교체에 쓴 Don't care block이 다시 bad block인 경우.</div>
+            </div>
+            <div class="note-card">
+              <div class="note-card-k">CASE 3</div>
+              <div class="note-card-t">System information 갱신 중</div>
+              <div class="note-card-d">system information도 NAND block에 저장되므로, 이를 갱신하는 과정에서도 bad block이 생길 수 있다.</div>
+            </div>
+          </div>
+
+          <p>여기까지가 FTL의 기능들이다. 다음 시리즈에서는 FTL 아래에서 실제로 데이터를 저장하는 <strong>NAND flash memory</strong>의 구조와 동작을 살펴본다.</p>
+        </div>
+      </section>
+
+      <div class="series-nav anim">
+        <div class="series-nav-item" onclick="showPage('page-ftl-04')">
+          <div class="series-nav-k">← PREV · 04</div>
+          <div class="series-nav-t">Vanilla FTL</div>
+        </div>
+        <div class="series-nav-item next" onclick="showPage('page-nand-01')">
+          <div class="series-nav-k">NEXT SERIES · NAND 01 →</div>
+          <div class="series-nav-t">NAND Cell 구조</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-nand-01" class="page">
+  <div class="detail-page">
+    <div class="detail-inner">
+      <div class="detail-badges anim">
+        <span class="paper-badge badge-systor">NAND Series · 01</span>
+        <span class="paper-badge badge-kcc">Study Note</span>
+      </div>
+      <h1 class="detail-title anim">NAND Cell 구조:<br>Threshold Voltage와 String · Page · Block</h1>
+      <div class="detail-meta anim">
+        Floating Gate &nbsp;·&nbsp; Tunneling Oxide &nbsp;·&nbsp; V<sub>th</sub> &nbsp;·&nbsp; BL · WL · SSL · GSL
+      </div>
+
+      <div class="note-toc anim">
+        <div class="note-toc-label">On this page</div>
+        <ol>
+          <li><a onclick="scrollToId('nand01-s1')"><span>01</span>Cell 구조</a></li>
+          <li><a onclick="scrollToId('nand01-s2')"><span>02</span>Threshold Voltage와 데이터 표현</a></li>
+          <li><a onclick="scrollToId('nand01-s3')"><span>03</span>String, Page, Block</a></li>
+        </ol>
+      </div>
+
+      <div class="detail-divider"></div>
+
+      <section class="note-section anim" id="nand01-s1">
+        <h2 class="note-h2"><span class="num">01</span>Cell 구조</h2>
+        <div class="note-body">
+          <p>NAND flash memory는 데이터를 <strong>cell</strong>에 저장한다. cell은 기본적으로 MOS transistor처럼
+          <strong>control gate · source · drain · p-substrate</strong>로 이루어지고, 여기에 <strong>floating gate</strong>와 이를 감싸는 oxide layer가 더해진다.</p>
+
+          <div class="note-cards">
+            <div class="note-card">
+              <div class="note-card-k">STORAGE</div>
+              <div class="note-card-t">Floating Gate</div>
+              <div class="note-card-d">전자를 가두어 데이터를 저장하는 층.</div>
+            </div>
+            <div class="note-card">
+              <div class="note-card-k">BOTTOM OXIDE</div>
+              <div class="note-card-t">Tunneling Oxide</div>
+              <div class="note-card-d">floating gate와 p-substrate 사이의 얇은 oxide. 고전압에서 전자가 이 층을 통과한다.</div>
+            </div>
+            <div class="note-card">
+              <div class="note-card-k">TOP OXIDE</div>
+              <div class="note-card-t">Blocking Layer</div>
+              <div class="note-card-d">control gate와 가장 가까운 층. floating gate의 전자가 control gate로 빠져나가지 못하게 막는다.</div>
+            </div>
+          </div>
+
+          <figure class="note-figure">
+            <img src="images/nand_cell_01.png" alt="Flash memory cell 구조" loading="lazy">
+            <figcaption>[그림 1] Flash memory cell 구조 (출처: Flash Memory Overview, p.5)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="detail-divider"></div>
+
+      <section class="note-section anim" id="nand01-s2">
+        <h2 class="note-h2"><span class="num">02</span>Threshold Voltage와 데이터 표현</h2>
+        <div class="note-body">
+          <p>floating gate에 전자가 있으면, 그 전자가 p-substrate 표면으로 모이려는 전자를 밀어내 source–drain 사이에 channel이 잘 생기지 않는다.
+          그래서 읽을 때 전류가 흐르지 않고, 이 상태를 <strong>0</strong>이라 한다. 반대로 전자가 없으면 전류가 흐르고 <strong>1</strong>이 된다.</p>
+
+          <div class="note-callout">
+            <div class="note-callout-label">Erase = 1, Program = 0</div>
+            cell의 초기값(<strong>erase 상태</strong>)은 <strong>1</strong>이고, floating gate가 전자를 잡으면 <strong>0</strong>이 된다.
+          </div>
+
+          <p>control gate 전압을 점점 높이면 어느 순간 floating gate 전자의 반발력을 이기고 channel이 형성되어 전류가 흐른다.
+          이 전압이 <strong>Threshold Voltage(V<sub>th</sub>)</strong>다. 전자가 많을수록 V<sub>th</sub>가 높아지므로,
+          flash cell은 V<sub>th</sub>를 바꿀 수 있는 <strong>programmable-threshold transistor</strong>라고 볼 수 있다.</p>
+
+          <figure class="note-figure">
+            <img src="images/nand_cell_02.png" alt="Erase 상태와 program 상태의 Vth 차이" loading="lazy">
+            <figcaption>[그림 2] Erase 상태와 program 상태의 V<sub>th</sub> 차이 (출처: Flash Memory Overview, p.7)</figcaption>
+          </figure>
+
+          <p>실제로는 cell마다 V<sub>th</sub>가 조금씩 달라, page 안 cell들의 V<sub>th</sub>를 그려 보면 <strong>정규분포에 가까운 형태</strong>가 된다.
+          이후의 설명은 이 V<sub>th</sub> 분포를 기준으로 한다.</p>
+
+          <figure class="note-figure">
+            <img src="images/nand_cell_03.png" alt="Cell들의 Vth 분포" loading="lazy">
+            <figcaption>[그림 3] Cell들의 V<sub>th</sub> 분포 (출처: NAND Flash Memory Internals, p.5)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="detail-divider"></div>
+
+      <section class="note-section anim" id="nand01-s3">
+        <h2 class="note-h2"><span class="num">03</span>String, Page, Block</h2>
+        <div class="note-body">
+          <div class="note-table-wrap">
+            <table class="note-table">
+              <thead><tr><th>단위</th><th>정의</th><th>공유하는 선</th></tr></thead>
+              <tbody>
+                <tr><th>String</th><td>여러 cell이 직렬로 연결된 묶음</td><td>Bit Line (BL)</td></tr>
+                <tr><th>Page</th><td>같은 control gate line을 공유하는 cell들</td><td>Word Line (WL)</td></tr>
+                <tr><th>Block</th><td>page들이 모인 단위</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>string의 위쪽 끝은 <strong>SSL(String Select Line)</strong>로 제어되는 transistor를 통해 BL과, 아래쪽 끝은
+          <strong>GSL(Ground Select Line)</strong>로 제어되는 transistor를 통해 common source와 연결된다.
+          SSL과 GSL은 erase · program · read에서 string을 BL이나 common source와 <strong>연결하거나 끊는</strong> 스위치 역할을 한다.</p>
+
+          <div class="note-callout">
+            <div class="note-callout-label">SLC 예시</div>
+            한 block = 64 pages (WL0 ~ WL63) &nbsp;·&nbsp; 한 page = BL0 ~ BL33791, 33,792 cells
+            <div class="note-formula">33,792 bit = (4K + 128) B = 4,224 B</div>
+          </div>
+
+          <figure class="note-figure">
+            <img src="images/nand_cell_04.png" alt="SLC의 block, string, page 구조" loading="lazy">
+            <figcaption>[그림 4] SLC의 block, string, page 구조 (출처: NAND Flash Memory Internals, p.4)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="series-nav anim">
+        <div class="series-nav-item" onclick="showPage('page-ftl-05')">
+          <div class="series-nav-k">← PREV SERIES · FTL 05</div>
+          <div class="series-nav-t">Bad Block Management</div>
+        </div>
+        <div class="series-nav-item next" onclick="showPage('page-nand-02')">
+          <div class="series-nav-k">NEXT · 02 →</div>
+          <div class="series-nav-t">SLC Operation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-nand-02" class="page">
+  <div class="detail-page">
+    <div class="detail-inner">
+      <div class="detail-badges anim">
+        <span class="paper-badge badge-systor">NAND Series · 02</span>
+        <span class="paper-badge badge-kcc">Study Note</span>
+      </div>
+      <h1 class="detail-title anim">NAND Operation:<br>SLC의 Erase · Program · Read</h1>
+      <div class="detail-meta anim">
+        F-N Tunneling &nbsp;·&nbsp; Self-boosting &nbsp;·&nbsp; ISPP &nbsp;·&nbsp; Sense Amplifier
+      </div>
+
+      <div class="note-toc anim">
+        <div class="note-toc-label">On this page</div>
+        <ol>
+          <li><a onclick="scrollToId('nand02-s1')"><span>01</span>Erase</a></li>
+          <li><a onclick="scrollToId('nand02-s2')"><span>02</span>Program</a></li>
+          <li><a onclick="scrollToId('nand02-s3')"><span>03</span>Read</a></li>
+          <li><a onclick="scrollToId('nand02-s4')"><span>04</span>Unselected Block의 동작</a></li>
+          <li><a onclick="scrollToId('nand02-s5')"><span>05</span>Chip 수준의 동작</a></li>
+        </ol>
+      </div>
+
+      <div class="note-table-wrap anim">
+        <table class="note-table">
+          <thead><tr><th>Selected block</th><th>Erase</th><th>Program</th><th>Read</th></tr></thead>
+          <tbody>
+            <tr><th>Selected WL</th><td rowspan="2">0 V (block 전체)</td><td class="hl">20 V</td><td class="hl">0 V</td></tr>
+            <tr><th>Unselected WL</th><td>10 V</td><td>4.5 V</td></tr>
+            <tr><th>SSL</th><td>floating</td><td>3.3 V</td><td>3.3 V</td></tr>
+            <tr><th>GSL</th><td>floating</td><td>0 V</td><td>3.3 V</td></tr>
+            <tr><th>BL</th><td>floating</td><td>0 V (program) / 3.3 V (inhibit)</td><td>1 V precharge</td></tr>
+            <tr><th>Common source</th><td>floating</td><td>—</td><td>0 V</td></tr>
+            <tr><th>p-substrate</th><td class="hl">20 V</td><td>0 V</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="detail-divider"></div>
+
+      <section class="note-section anim" id="nand02-s1">
+        <h2 class="note-h2"><span class="num">01</span>Erase</h2>
+        <div class="note-body">
+          <p>Erase는 <strong>Fowler-Nordheim(F-N) tunneling</strong>을 이용한다. control gate에 0 V, p-substrate에 <strong>20 V</strong>의 고전압을 걸면
+          floating gate의 전자가 p-substrate 쪽으로 끌려가고, 전압차가 매우 커서 tunneling oxide를 뚫고 빠져나간다. 0이던 cell은 erase를 통해 1이 된다.</p>
+
+          <figure class="note-figure">
+            <img src="images/nand_op_01.png" alt="Erase 시 F-N tunneling과 Vth 변화" loading="lazy">
+            <figcaption>[그림 1] Erase 시 F-N tunneling과 V<sub>th</sub> 변화 (출처: NAND Flash Memory Internals, p.6)</figcaption>
+          </figure>
+
+          <h4 class="note-h4">왜 Block 단위인가</h4>
+          <p>같은 block의 cell들은 string으로 연결되어 있고, 집적도를 위해 <strong>여러 block이 p-substrate를 공유</strong>하므로 특정 page만 골라 erase할 수 없다.
+          control gate 전압만 조절해 page 단위로 지우는 것은 이론상 가능하지만, 주변 page를 지울 때 지우지 않으려던 cell의 전자까지 빠져나올 수 있어 신뢰성이 떨어진다.</p>
+
+          <div class="note-callout">
+            <div class="note-callout-label">Selected vs Unselected Block</div>
+            <strong>Selected</strong> — WL 0 V, p-substrate 20 V<br>
+            <strong>Unselected</strong> — WL을 floating으로 둔다. WL 전압이 p-substrate를 따라 함께 올라가 전압차가 생기지 않으므로 erase되지 않는다.
+            (BL, SSL, GSL, common source도 floating)
+          </div>
+
+          <figure class="note-figure">
+            <img src="images/nand_op_02.png" alt="Selected block과 unselected block의 erase 전압 조건" loading="lazy">
+            <figcaption>[그림 2] Selected block과 unselected block의 erase 전압 조건 (출처: NAND Flash Memory Internals, p.7)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="detail-divider"></div>
+
+      <section class="note-section anim" id="nand02-s2">
+        <h2 class="note-h2"><span class="num">02</span>Program</h2>
+        <div class="note-body">
+          <p>Program도 F-N tunneling을 쓰지만 방향이 반대다. p-substrate · source · drain을 0 V로 두고 control gate에 <strong>20 V</strong>를 걸면,
+          전자가 control gate 쪽으로 끌려 올라가 tunneling oxide를 통과하고 blocking layer에 막혀 floating gate에 머문다.
+          전압을 꺼도 전자는 oxide에 둘러싸여 빠져나가지 못한다.</p>
+
+          <figure class="note-figure">
+            <img src="images/nand_op_03.png" alt="Program 시 F-N tunneling과 Vth 변화" loading="lazy">
+            <figcaption>[그림 3] Program 시 F-N tunneling과 V<sub>th</sub> 변화 (출처: NAND Flash Memory Internals, p.8)</figcaption>
+          </figure>
+
+          <h4 class="note-h4">Page Program과 Self-boosting</h4>
+          <p>GSL 0 V로 string을 common source와 분리하고 SSL에 3.3 V를 준다. selected WL에는 20 V, unselected WL에는 <strong>10 V</strong>를 준다.
+          10 V는 channel을 열어 BL 전압을 전달하면서도 selected WL의 20 V 영향을 줄이기 위한 값이다.</p>
+
+          <div class="note-cards">
+            <div class="note-card">
+              <div class="note-card-k">L1 → L0 · PROGRAM</div>
+              <div class="note-card-t">BL = 0 V</div>
+              <div class="note-card-d">channel이 BL과 연결되어 0 V를 유지한다. control gate와의 큰 전압차로 전자가 floating gate에 잡힌다.</div>
+            </div>
+            <div class="note-card">
+              <div class="note-card-k">L1 → L1 · INHIBIT</div>
+              <div class="note-card-t">BL = 3.3 V → Self-boosting</div>
+              <div class="note-card-d">BL과 SSL 전압이 같아져 SSL transistor가 꺼지고 channel이 floating이 된다. WL 고전압에 coupling되어 channel이 약 <strong>8 V</strong>까지 올라가 전압차가 작아지므로 program되지 않는다.</div>
+            </div>
+          </div>
+
+          <figure class="note-figure">
+            <img src="images/nand_op_04.png" alt="Program 시 전압 조건과 self-boosting" loading="lazy">
+            <figcaption>[그림 4] Program 시 전압 조건과 self-boosting (출처: NAND Flash Memory Internals, p.9)</figcaption>
+          </figure>
+
+          <h4 class="note-h4">ISPP — Incremental Step Pulse Programming</h4>
+          <p>program에 필요한 전압은 cell마다 조금씩 다르다. 그래서 한 번에 끝내지 않고 <strong>program → verify(read)</strong>를 반복하며,
+          아직 목표 V<sub>th</sub>에 못 미친 cell만 전압을 조금 더 올려 다시 program한다.</p>
+          <div class="note-formula">V<sub>th</sub> 분포 폭 ∝ ΔV<sub>PP</sub> &nbsp;&nbsp;<span class="c">// step이 작을수록 분포가 좁아지지만 반복 횟수가 늘어난다</span></div>
+
+          <figure class="note-figure">
+            <img src="images/nand_op_05.png" alt="ISPP 방식의 program과 verify" loading="lazy">
+            <figcaption>[그림 5] ISPP 방식의 program과 verify (출처: NAND Flash Memory Internals, p.10)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="detail-divider"></div>
+
+      <section class="note-section anim" id="nand02-s3">
+        <h2 class="note-h2"><span class="num">03</span>Read</h2>
+        <div class="note-body">
+          <p>SLC의 V<sub>th</sub> 분포는 <strong>0 V</strong>를 기준으로 1과 0으로 나뉜다. selected WL에 0 V, unselected WL에는 값과 무관하게 항상 켜지도록
+          <strong>4.5 V</strong>를 준다. SSL · GSL은 3.3 V, common source는 0 V, BL은 <strong>1 V로 precharge</strong>한다.</p>
+
+          <div class="note-table-wrap">
+            <table class="note-table">
+              <thead><tr><th>Floating gate</th><th>Channel</th><th>BL 전압</th><th>판정</th></tr></thead>
+              <tbody>
+                <tr><th>전자 있음</th><td>형성 안 됨 → 전류 X</td><td>1 V 유지</td><td class="hl">0</td></tr>
+                <tr><th>전자 없음</th><td>형성됨 → 전류 O</td><td>0 V로 방전</td><td class="hl">1</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <figure class="note-figure">
+            <img src="images/nand_op_06.png" alt="SLC read 시 전압 조건과 BL 전압 변화" loading="lazy">
+            <figcaption>[그림 6] SLC read 시 전압 조건과 BL 전압 변화 (출처: NAND Flash Memory Internals, p.11)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="detail-divider"></div>
+
+      <section class="note-section anim" id="nand02-s4">
+        <h2 class="note-h2"><span class="num">04</span>Unselected Block의 동작</h2>
+        <div class="note-body">
+          <p>여러 block이 BL과 p-substrate를 공유하므로, 한 block을 동작시킬 때 나머지 block이 영향을 받지 않도록 해야 한다.</p>
+
+          <div class="note-table-wrap">
+            <table class="note-table">
+              <thead><tr><th>동작</th><th>Unselected block 조건</th><th>영향을 받지 않는 이유</th></tr></thead>
+              <tbody>
+                <tr><th>Erase</th><td>WL · SSL · GSL · BL · common source 모두 floating</td><td>WL이 p-substrate 전압을 따라 올라가 전압차가 없다</td></tr>
+                <tr><th>Program</th><td>SSL · GSL 0 V, WL floating</td><td>공유 BL에 0 V / 3.3 V가 걸려도 SSL이 꺼져 string과 끊기고, WL에 고전압이 없다</td></tr>
+                <tr><th>Read</th><td>SSL · GSL 0 V, WL floating</td><td>BL 1 V · common source 0 V가 걸려도 string으로 전류가 흐르지 않는다</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <figure class="note-figure">
+            <img src="images/nand_op_07.png" alt="Unselected block의 erase, program, read 전압 조건" loading="lazy">
+            <figcaption>[그림 7] Unselected block의 erase, program, read 전압 조건 (출처: NAND Flash Memory Internals, p.12)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="detail-divider"></div>
+
+      <section class="note-section anim" id="nand02-s5">
+        <h2 class="note-h2"><span class="num">05</span>Chip 수준의 동작</h2>
+        <div class="note-body">
+          <p>실제 chip(예: 8 Gb SLC, page = (4K + 128) B, block = 64 pages, device = 4K blocks)은 address를 둘로 나눠 쓴다.</p>
+
+          <div class="note-cards">
+            <div class="note-card">
+              <div class="note-card-k">ROW DECODER</div>
+              <div class="note-card-t">Row address → block · page(WL)</div>
+              <div class="note-card-d">어느 block의 어느 WL을 선택할지 결정한다.</div>
+            </div>
+            <div class="note-card">
+              <div class="note-card-k">COLUMN DECODER</div>
+              <div class="note-card-t">Column address → page 내 위치</div>
+              <div class="note-card-d">page 안의 어느 column을 사용할지 결정한다.</div>
+            </div>
+          </div>
+
+          <div class="note-table-wrap">
+            <table class="note-table">
+              <thead><tr><th>동작</th><th>데이터 흐름</th></tr></thead>
+              <tbody>
+                <tr><th>Read</th><td>Row decoder로 page 선택 → <strong>Sense Amplifier</strong>가 읽어 data register에 저장 → column decoder · Y-gating → I/O buffer</td></tr>
+                <tr><th>Program</th><td>I/O buffer → column decoder → data register → row decoder로 선택한 page에 program → verify 시 다시 read한 값과 data register를 <strong>XNOR</strong> 비교</td></tr>
+                <tr><th>Erase</th><td>block 단위이므로 row decoder에서 block 정보만 받으면 된다</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <figure class="note-figure">
+            <img src="images/nand_op_08.png" alt="Chip 수준의 read 동작 (Block1, Page2 예시)" loading="lazy">
+            <figcaption>[그림 8] Chip 수준의 read 동작, Block 1 · Page 2 예시 (출처: NAND Flash Memory Internals, p.14)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="series-nav anim">
+        <div class="series-nav-item" onclick="showPage('page-nand-01')">
+          <div class="series-nav-k">← PREV · 01</div>
+          <div class="series-nav-t">NAND Cell 구조</div>
+        </div>
+        <div class="series-nav-item next" onclick="showPage('page-nand-03')">
+          <div class="series-nav-k">NEXT · 03 →</div>
+          <div class="series-nav-t">MLC · TLC</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-nand-03" class="page">
+  <div class="detail-page">
+    <div class="detail-inner">
+      <div class="detail-badges anim">
+        <span class="paper-badge badge-systor">NAND Series · 03</span>
+        <span class="paper-badge badge-kcc">Study Note</span>
+      </div>
+      <h1 class="detail-title anim">Multi-Level Cell:<br>MLC · TLC의 Program과 Read</h1>
+      <div class="detail-meta anim">
+        2-bit MLC &nbsp;·&nbsp; Page Mapping &nbsp;·&nbsp; Hidden Area &nbsp;·&nbsp; TLC · n-bit MLC
+      </div>
+
+      <div class="note-toc anim">
+        <div class="note-toc-label">On this page</div>
+        <ol>
+          <li><a onclick="scrollToId('nand03-s1')"><span>01</span>MLC의 State와 Page 구성</a></li>
+          <li><a onclick="scrollToId('nand03-s2')"><span>02</span>MLC Erase와 Program</a></li>
+          <li><a onclick="scrollToId('nand03-s3')"><span>03</span>Hidden Area와 Read</a></li>
+          <li><a onclick="scrollToId('nand03-s4')"><span>04</span>TLC와 n-bit MLC</a></li>
+          <li><a onclick="scrollToId('nand03-s5')"><span>05</span>정리: Bit 수에 따른 Trade-off</a></li>
+        </ol>
+      </div>
+
+      <div class="detail-divider"></div>
+
+      <section class="note-section anim" id="nand03-s1">
+        <h2 class="note-h2"><span class="num">01</span>MLC의 State와 Page 구성</h2>
+        <div class="note-body">
+          <p>MLC는 V<sub>th</sub> 범위를 더 촘촘히 나눠 <strong>11 · 01 · 00 · 10</strong>의 4개 상태를 표현한다. cell 하나에 2 bit,
+          즉 <strong>WL 하나가 page 2개</strong>를 담당하므로 한 block은 128 pages가 된다.</p>
+
+          <figure class="note-figure">
+            <img src="images/nand_mlc_01.png" alt="2-bit MLC의 4개 상태" loading="lazy">
+            <figcaption>[그림 1] 2-bit MLC의 4개 상태 (출처: NAND Flash Memory Internals, p.18)</figcaption>
+          </figure>
+
+          <p>page 번호는 WL 순서대로 붙지 않는다. WL0에 page 0 · 2, WL1에 page 1 · 4가 매핑되는 식으로 <strong>인접 WL의 page가 번갈아</strong> program되도록 배치한다.
+          새 page를 program할 때 이미 기록된 page에 주는 영향을 줄이기 위해서다.</p>
+
+          <figure class="note-figure">
+            <img src="images/nand_mlc_02.png" alt="MLC의 page mapping" loading="lazy">
+            <figcaption>[그림 2] MLC의 page mapping (출처: NAND Flash Memory Internals, p.19)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="detail-divider"></div>
+
+      <section class="note-section anim" id="nand03-s2">
+        <h2 class="note-h2"><span class="num">02</span>MLC Erase와 Program</h2>
+        <div class="note-body">
+          <p><strong>Erase</strong>는 SLC와 사실상 같다. F-N tunneling으로 전자를 빼내 모든 cell을 <strong>11</strong>로 만든다.
+          <strong>Program</strong>은 두 단계로 나뉜다.</p>
+
+          <ol class="note-steps">
+            <li><strong>First page program</strong> — SLC program과 같다. V<sub>th</sub>가 낮은 <strong>11</strong>과 높은 <strong>10</strong>으로 나뉜다.</li>
+            <li><strong>Second page program</strong> — first page에서 정해진 상태를 기준으로 V<sub>th</sub>를 한 번 더 이동시켜 <strong>11 → 01</strong>, <strong>10 → 00</strong>으로 나눈다. 바꾸지 않을 cell(11 → 11, 10 → 10)은 BL 3.3 V로 program을 막는다.</li>
+          </ol>
+
+          <div class="note-callout">
+            <div class="note-callout-label">MLC Program이 더 느린 이유</div>
+            program 후 01 · 00 · 10 <strong>세 상태를 모두 verify</strong>해야 하고, 상태 간격이 좁아져 ISPP step(ΔV<sub>PP</sub>)도 더 작게 해야 한다.
+          </div>
+
+          <figure class="note-figure">
+            <img src="images/nand_mlc_03.png" alt="MLC의 first page program과 second page program" loading="lazy">
+            <figcaption>[그림 3] MLC의 first page program과 second page program (출처: NAND Flash Memory Internals, p.21)</figcaption>
+          </figure>
+
+          <figure class="note-figure">
+            <img src="images/nand_mlc_04.png" alt="Second page program의 ISPP와 verify" loading="lazy">
+            <figcaption>[그림 4] Second page program의 ISPP와 verify (출처: NAND Flash Memory Internals, p.23)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="detail-divider"></div>
+
+      <section class="note-section anim" id="nand03-s3">
+        <h2 class="note-h2"><span class="num">03</span>Hidden Area와 Read</h2>
+        <div class="note-body">
+          <p>해당 WL에 second page까지 program되었는지 알기 위해 <strong>hidden area</strong>에 <strong>second-page-program indicator</strong>를 둔다.
+          값이 1이면 first page만, 0이면 second page까지 기록된 상태이며, indicator는 second page program 때 함께 기록된다.</p>
+
+          <figure class="note-figure">
+            <img src="images/nand_mlc_05.png" alt="Hidden area의 second-page-program indicator" loading="lazy">
+            <figcaption>[그림 5] Hidden area의 second-page-program indicator (출처: NAND Flash Memory Internals, p.25)</figcaption>
+          </figure>
+
+          <p>Read 시에는 indicator를 함께 읽어 읽는 방식을 정한다.</p>
+
+          <div class="note-table-wrap">
+            <table class="note-table">
+              <thead><tr><th>Indicator</th><th>First page</th><th>Second page</th></tr></thead>
+              <tbody>
+                <tr><th>1 (first만)</th><td>SLC처럼 <strong>0 V</strong> 기준으로 read</td><td>아직 안 쓰였으므로 data register를 모두 1로 설정</td></tr>
+                <tr><th>0 (second까지)</th><td>01과 00 사이인 <strong>1 V</strong> 기준으로 read</td><td><strong>0 V</strong>와 <strong>2 V</strong>로 각각 read한 뒤 data register에서 <strong>XNOR</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <figure class="note-figure">
+            <img src="images/nand_mlc_06.png" alt="Second page program 이후의 second page read" loading="lazy">
+            <figcaption>[그림 6] Second page program 이후의 second page read (출처: NAND Flash Memory Internals, p.29)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="detail-divider"></div>
+
+      <section class="note-section anim" id="nand03-s4">
+        <h2 class="note-h2"><span class="num">04</span>TLC와 n-bit MLC</h2>
+        <div class="note-body">
+          <p>TLC(3-bit MLC)도 원리는 같고 V<sub>th</sub> 범위가 더 세분화되었을 뿐이다. n bit를 저장하는 cell은 <strong>2<sup>n</sup></strong>개의 상태를 가진다.</p>
+
+          <div class="note-cards">
+            <div class="note-card">
+              <div class="note-card-k">ERASE</div>
+              <div class="note-card-t">MLC와 거의 동일</div>
+              <div class="note-card-d">WL 하나가 page 3개를 맡아 block당 192 pages. indicator는 n−1개가 필요해 TLC는 2개(second · third page용).</div>
+            </div>
+            <div class="note-card">
+              <div class="note-card-k">PROGRAM</div>
+              <div class="note-card-t">verify 횟수 급증</div>
+              <div class="note-card-d">first → second → third 순서로 상태를 나누어 쓴다. third page에서는 8개 중 7개 program 상태를 verify해야 한다.</div>
+            </div>
+            <div class="note-card">
+              <div class="note-card-k">READ</div>
+              <div class="note-card-t">내부 read 횟수 증가</div>
+              <div class="note-card-d">third page는 V<sub>R1</sub> ~ V<sub>R4</sub>의 4개 전압으로 각각 읽은 뒤 data register에서 XNOR한다.</div>
+            </div>
+          </div>
+
+          <figure class="note-figure">
+            <img src="images/nand_mlc_07.png" alt="TLC의 page mapping" loading="lazy">
+            <figcaption>[그림 7] TLC의 page mapping (출처: NAND Flash Memory Internals, p.32)</figcaption>
+          </figure>
+          <figure class="note-figure">
+            <img src="images/nand_mlc_08.png" alt="TLC의 third page program과 4-bit MLC의 fourth page program" loading="lazy">
+            <figcaption>[그림 8] TLC의 third page program과 4-bit MLC의 fourth page program (출처: NAND Flash Memory Internals, p.34)</figcaption>
+          </figure>
+          <figure class="note-figure">
+            <img src="images/nand_mlc_09.png" alt="TLC의 third page read" loading="lazy">
+            <figcaption>[그림 9] TLC의 third page read (출처: NAND Flash Memory Internals, p.37)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="detail-divider"></div>
+
+      <section class="note-section anim" id="nand03-s5">
+        <h2 class="note-h2"><span class="num">05</span>정리: Bit 수에 따른 Trade-off</h2>
+        <div class="note-body">
+          <div class="note-table-wrap">
+            <table class="note-table">
+              <thead><tr><th></th><th>SLC</th><th>MLC</th><th>TLC</th><th>n-bit</th></tr></thead>
+              <tbody>
+                <tr><th>Bits / cell</th><td>1</td><td>2</td><td>3</td><td>n</td></tr>
+                <tr><th>States</th><td>2</td><td>4</td><td>8</td><td>2<sup>n</sup></td></tr>
+                <tr><th>Pages / block (64 WL)</th><td>64</td><td>128</td><td>192</td><td>64 · n</td></tr>
+                <tr><th>Hidden indicators</th><td>0</td><td>1</td><td>2</td><td>n − 1</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="note-cards">
+            <div class="note-card">
+              <div class="note-card-k">COST · LATENCY</div>
+              <div class="note-card-t">느려진다</div>
+              <div class="note-card-d">verify할 program 상태가 많아지고, 내부 read 횟수가 늘며, V<sub>th</sub>를 더 크게 이동시켜야 한다.</div>
+            </div>
+            <div class="note-card">
+              <div class="note-card-k">COST · RELIABILITY</div>
+              <div class="note-card-t">약해진다</div>
+              <div class="note-card-d">더 높은 V<sub>th</sub>를 써야 하고, 상태 사이의 noise margin이 작아진다.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="series-nav anim">
+        <div class="series-nav-item" onclick="showPage('page-nand-02')">
+          <div class="series-nav-k">← PREV · 02</div>
+          <div class="series-nav-t">SLC Operation</div>
+        </div>
+        <div class="series-nav-item next" onclick="showPage('page-nand-04')">
+          <div class="series-nav-k">NEXT · 04 →</div>
+          <div class="series-nav-t">Charge Trap Flash와 3D NAND</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-nand-04" class="page">
+  <div class="detail-page">
+    <div class="detail-inner">
+      <div class="detail-badges anim">
+        <span class="paper-badge badge-systor">NAND Series · 04</span>
+        <span class="paper-badge badge-kcc">Study Note</span>
+      </div>
+      <h1 class="detail-title anim">Floating Gate에서 3D NAND로:<br>Charge Trap Flash</h1>
+      <div class="detail-meta anim">
+        Floating Gate &nbsp;·&nbsp; CTF · SiN &nbsp;·&nbsp; 3D NAND
+      </div>
+
+      <div class="note-toc anim">
+        <div class="note-toc-label">On this page</div>
+        <ol>
+          <li><a onclick="scrollToId('nand04-s1')"><span>01</span>Floating Gate의 한계</a></li>
+          <li><a onclick="scrollToId('nand04-s2')"><span>02</span>Charge Trap Flash (CTF)</a></li>
+          <li><a onclick="scrollToId('nand04-s3')"><span>03</span>3D NAND</a></li>
+        </ol>
+      </div>
+
+      <div class="detail-divider"></div>
+
+      <section class="note-section anim" id="nand04-s1">
+        <h2 class="note-h2"><span class="num">01</span>Floating Gate의 한계</h2>
+        <div class="note-body">
+          <p>지금까지의 cell은 floating gate에 전자를 저장한다. floating gate는 <strong>poly-silicon 도체</strong>라 갇힌 전자가 내부에서 자유롭게 움직인다.</p>
+          <div class="note-cards">
+            <div class="note-card">
+              <div class="note-card-k">LIMIT 1</div>
+              <div class="note-card-t">크기를 줄이기 어렵다</div>
+              <div class="note-card-d">전자들이 서로 밀어내며 퍼지므로, 안정적으로 붙잡아 두려면 floating gate가 일정 크기 이상이어야 한다.</div>
+            </div>
+            <div class="note-card">
+              <div class="note-card-k">LIMIT 2</div>
+              <div class="note-card-t">결함 하나에 전부 샌다</div>
+              <div class="note-card-d">도체이므로 tunneling oxide에 작은 결함 하나만 생겨도 그 경로로 저장된 전자가 모두 빠져나갈 수 있다.</div>
+            </div>
+          </div>
+
+          <figure class="note-figure">
+            <img src="images/nand_3d_01.png" alt="Floating gate NAND의 공정 미세화 추세" loading="lazy">
+            <figcaption>[그림 1] Floating gate NAND의 공정 미세화 추세 (출처: NAND Flash Memory Internals, p.40)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="detail-divider"></div>
+
+      <section class="note-section anim" id="nand04-s2">
+        <h2 class="note-h2"><span class="num">02</span>Charge Trap Flash (CTF)</h2>
+        <div class="note-body">
+          <p>CTF는 floating gate 대신 <strong>silicon nitride(SiN)</strong> 같은 <strong>부도체</strong>를 storage layer로 쓴다.
+          부도체 안에서는 전자가 이동하지 못하므로, trap에 잡힌 자리에 그대로 고정된다.</p>
+
+          <div class="note-table-wrap">
+            <table class="note-table">
+              <thead><tr><th></th><th>Floating Gate</th><th>Charge Trap</th></tr></thead>
+              <tbody>
+                <tr><th>Storage layer</th><td>poly-silicon (도체)</td><td>SiN 등 (부도체)</td></tr>
+                <tr><th>전자의 움직임</th><td>내부에서 자유롭게 이동 · 확산</td><td>trap된 자리에 고정</td></tr>
+                <tr><th>두께</th><td>일정 크기 이상 필요</td><td class="hl">얇게 만들 수 있음</td></tr>
+                <tr><th>Oxide 결함</th><td>전체 전자 유실 가능</td><td class="hl">결함 주변 전자만 영향</td></tr>
+                <tr><th>공정</th><td>floating gate 형성 필요</td><td class="hl">더 단순</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <figure class="note-figure">
+            <img src="images/nand_3d_02.png" alt="Floating gate NAND와 charge trap NAND 비교" loading="lazy">
+            <figcaption>[그림 2] Floating gate NAND와 charge trap NAND 비교 (출처: NAND Flash Memory Internals, p.41)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="detail-divider"></div>
+
+      <section class="note-section anim" id="nand04-s3">
+        <h2 class="note-h2"><span class="num">03</span>3D NAND</h2>
+        <div class="note-body">
+          <p>평면에서 cell을 더 작게 만드는 데는 한계가 있어, cell을 <strong>수직으로 쌓아</strong> 집적도를 높이는 3D NAND가 등장했다.
+          cell 하나의 높이가 낮아야 같은 높이에 더 많은 층을 쌓을 수 있으므로, <strong>얇은 storage layer를 쓰는 CTF가 3D NAND를 가능하게 한 핵심 기술</strong>이다.</p>
+
+          <p>3D NAND에서는 WL이 층층이 쌓이고 channel이 층들을 수직으로 관통한다. 따라서 string이 수직 방향으로 만들어지고,
+          같은 층의 WL을 공유하는 cell들이 page를 이룬다.</p>
+
+          <div class="note-callout">
+            <div class="note-callout-label">핵심</div>
+            cell이 배치되는 <strong>방향만 바뀌었을 뿐</strong>, string · page · block의 개념과 erase · program · read의 기본 원리는 2D NAND와 같다.
+          </div>
+
+          <figure class="note-figure">
+            <img src="images/nand_3d_03.png" alt="3D charge trap NAND 구조" loading="lazy">
+            <figcaption>[그림 3] 3D charge trap NAND 구조 (출처: NAND Flash Memory Internals, p.42)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="series-nav anim">
+        <div class="series-nav-item" onclick="showPage('page-nand-03')">
+          <div class="series-nav-k">← PREV · 03</div>
+          <div class="series-nav-t">MLC · TLC</div>
+        </div>
+        <div class="series-nav-item next" onclick="goSeries('series-nand')">
+          <div class="series-nav-k">SERIES ↑</div>
+          <div class="series-nav-t">NAND 목록으로</div>
         </div>
       </div>
     </div>
@@ -1664,7 +3206,6 @@ footer {
       </div>
     </div>
   </div>
-</div>
 </div>
 
 <div id="page-app2" class="page">
@@ -1846,6 +3387,27 @@ function goHome() {
 function scrollToId(id) {
   const el = document.getElementById(id);
   if (el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+// 시리즈 접기 / 펼치기
+function setSeries(id, open) {
+  const s = document.getElementById(id);
+  if (!s) return;
+  s.classList.toggle('open', open);
+  const head = s.querySelector('.note-series-head');
+  if (head) head.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+function toggleSeries(id) {
+  const s = document.getElementById(id);
+  if (s) setSeries(id, !s.classList.contains('open'));
+}
+// 노트 페이지에서 시리즈 목록으로 돌아가기
+function goSeries(id) {
+  goHome();
+  setSeries(id, true);
+  const s = document.getElementById(id);
+  if (s) s.classList.add('visible');
+  setTimeout(() => scrollToId(id), 60);
 }
 
 // 스크롤 애니메이션 옵저버
